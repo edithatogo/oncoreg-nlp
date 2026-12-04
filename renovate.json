@@ -1,0 +1,5 @@
+{
+  "extends": ["github>edithatogo/renovate-config"],
+  "dependencyDashboard": true,
+  "packageRules": [{"matchPackageNames": ["*"], "automerge": false}]
+}

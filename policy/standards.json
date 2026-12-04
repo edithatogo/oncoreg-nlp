@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "status": "proposed_unenrolled",
+  "repository": "edithatogo/oncoreg-nlp",
+  "archetype": "rust",
+  "additional_controls": [
+    "data-pipeline",
+    "research-paper"
+  ],
+  "risk_profile": "high_risk_proposed",
+  "sole_developer": true,
+  "mandatory_human_approvals": 0,
+  "standards_revision": "57e4a2ef8ed8b0739ab9070d64bc7a41a400a6f8",
+  "conductor_revision": "6e8f9a860bcdd6a2c423473c12e745200688c633",
+  "privacy_profile": "sensitive",
+  "destination": "public_owner_selected_pretransfer_held",
+  "source_scope": "authored source only",
+  "remote_writer": false,
+  "automerge": false
+}

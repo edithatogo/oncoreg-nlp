@@ -1,0 +1,478 @@
+{
+  "schema_version": 1,
+  "tracks": [
+    {
+      "id": "T00",
+      "track_id": "t00_bootstrap_20261204",
+      "title": "Conductor foundation and review",
+      "path": "conductor/tracks/t00_bootstrap_20261204",
+      "depends_on": [],
+      "status": "in_progress",
+      "issue": 1,
+      "parent_issue": null,
+      "prs": []
+    },
+    {
+      "id": "T01",
+      "track_id": "t01_context_harness_20261204",
+      "title": "Solo-developer context and harness",
+      "path": "conductor/tracks/t01_context_harness_20261204",
+      "depends_on": [
+        "T00"
+      ],
+      "status": "in_progress",
+      "issue": 1,
+      "parent_issue": null,
+      "prs": []
+    },
+    {
+      "id": "T02",
+      "track_id": "t02_privacy_security_20261204",
+      "title": "Pre-transfer privacy, security and governance",
+      "path": "conductor/tracks/t02_privacy_security_20261204",
+      "depends_on": [
+        "T01"
+      ],
+      "status": "planned",
+      "issue": 1,
+      "parent_issue": null,
+      "prs": []
+    },
+    {
+      "id": "T03",
+      "track_id": "t03_github_ci_20261204",
+      "title": "Early public GitHub adoption and community assurance",
+      "path": "conductor/tracks/t03_github_ci_20261204",
+      "depends_on": [
+        "T02"
+      ],
+      "status": "planned",
+      "issue": 1,
+      "parent_issue": null,
+      "prs": []
+    },
+    {
+      "id": "T04",
+      "track_id": "t04_registry_spec_20261204",
+      "title": "Australasian registry contracts and protocol freeze",
+      "path": "conductor/tracks/t04_registry_spec_20261204",
+      "depends_on": [
+        "T01"
+      ],
+      "status": "planned",
+      "issue": 3,
+      "parent_issue": 2,
+      "prs": []
+    },
+    {
+      "id": "T05",
+      "track_id": "t05_sources_20261204",
+      "title": "Data acquisition, rights and leakage",
+      "path": "conductor/tracks/t05_sources_20261204",
+      "depends_on": [
+        "T02",
+        "T04",
+        "T25"
+      ],
+      "status": "planned",
+      "issue": 3,
+      "parent_issue": 2,
+      "prs": []
+    },
+    {
+      "id": "T06",
+      "track_id": "t06_synthetic_reference_20261204",
+      "title": "Synthetic counterfactuals and annotation standard",
+      "path": "conductor/tracks/t06_synthetic_reference_20261204",
+      "depends_on": [
+        "T04",
+        "T05",
+        "T15"
+      ],
+      "status": "planned",
+      "issue": 3,
+      "parent_issue": 2,
+      "prs": []
+    },
+    {
+      "id": "T07",
+      "track_id": "t07_native_ocr_20261204",
+      "title": "Native PDF and classical OCR baselines",
+      "path": "conductor/tracks/t07_native_ocr_20261204",
+      "depends_on": [
+        "T05",
+        "T06",
+        "T15",
+        "T20"
+      ],
+      "status": "planned",
+      "issue": 4,
+      "parent_issue": 2,
+      "prs": []
+    },
+    {
+      "id": "T08",
+      "track_id": "t08_doc_vlm_20261204",
+      "title": "Granite Docling and document VLM qualification",
+      "path": "conductor/tracks/t08_doc_vlm_20261204",
+      "depends_on": [
+        "T07",
+        "T15"
+      ],
+      "status": "planned",
+      "issue": 4,
+      "parent_issue": 2,
+      "prs": []
+    },
+    {
+      "id": "T09",
+      "track_id": "t09_clinical_extraction_20261204",
+      "title": "Pathology evidence extraction and text baselines",
+      "path": "conductor/tracks/t09_clinical_extraction_20261204",
+      "depends_on": [
+        "T04",
+        "T07",
+        "T08",
+        "T20"
+      ],
+      "status": "planned",
+      "issue": 4,
+      "parent_issue": 2,
+      "prs": []
+    },
+    {
+      "id": "T10",
+      "track_id": "t10_registry_mapping_20261204",
+      "title": "Versioned registry mapping and pathology pilot",
+      "path": "conductor/tracks/t10_registry_mapping_20261204",
+      "depends_on": [
+        "T06",
+        "T09",
+        "T15",
+        "T20",
+        "T22"
+      ],
+      "status": "planned",
+      "issue": 4,
+      "parent_issue": 2,
+      "prs": []
+    },
+    {
+      "id": "T11",
+      "track_id": "t11_structure_ablation_20261204",
+      "title": "Structural representation and robustness experiments",
+      "path": "conductor/tracks/t11_structure_ablation_20261204",
+      "depends_on": [
+        "T08",
+        "T09",
+        "T10"
+      ],
+      "status": "planned",
+      "issue": 4,
+      "parent_issue": 2,
+      "prs": []
+    },
+    {
+      "id": "T12",
+      "track_id": "t12_radiology_20261204",
+      "title": "Radiology evidence and registry support",
+      "path": "conductor/tracks/t12_radiology_20261204",
+      "depends_on": [
+        "T04",
+        "T06",
+        "T09"
+      ],
+      "status": "planned",
+      "issue": 5,
+      "parent_issue": 2,
+      "prs": []
+    },
+    {
+      "id": "T13",
+      "track_id": "t13_multisource_20261204",
+      "title": "Longitudinal case linkage and evidence reconciliation",
+      "path": "conductor/tracks/t13_multisource_20261204",
+      "depends_on": [
+        "T10",
+        "T12"
+      ],
+      "status": "planned",
+      "issue": 5,
+      "parent_issue": 2,
+      "prs": []
+    },
+    {
+      "id": "T14",
+      "track_id": "t14_routing_compute_20261204",
+      "title": "Quantisation, selective routing and compute",
+      "path": "conductor/tracks/t14_routing_compute_20261204",
+      "depends_on": [
+        "T08",
+        "T11"
+      ],
+      "status": "planned",
+      "issue": 5,
+      "parent_issue": 2,
+      "prs": []
+    },
+    {
+      "id": "T15",
+      "track_id": "t15_experiment_versioning_20261204",
+      "title": "Reproducible experiments and reporting",
+      "path": "conductor/tracks/t15_experiment_versioning_20261204",
+      "depends_on": [
+        "T04",
+        "T05"
+      ],
+      "status": "planned",
+      "issue": 3,
+      "parent_issue": 2,
+      "prs": []
+    },
+    {
+      "id": "T16",
+      "track_id": "t16_external_validation_20261204",
+      "title": "AU/NZ external validation and health economics",
+      "path": "conductor/tracks/t16_external_validation_20261204",
+      "depends_on": [
+        "T10",
+        "T11",
+        "T15"
+      ],
+      "status": "planned",
+      "issue": 5,
+      "parent_issue": 2,
+      "prs": []
+    },
+    {
+      "id": "T17",
+      "track_id": "t17_maintenance_release_20261204",
+      "title": "Continuous qualification and controlled release",
+      "path": "conductor/tracks/t17_maintenance_release_20261204",
+      "depends_on": [
+        "T03",
+        "T15"
+      ],
+      "status": "planned",
+      "issue": 6,
+      "parent_issue": 1,
+      "prs": []
+    },
+    {
+      "id": "T18",
+      "track_id": "t18_pathology_paper_20261204",
+      "title": "Pathology original research manuscript",
+      "path": "conductor/tracks/t18_pathology_paper_20261204",
+      "depends_on": [
+        "T10",
+        "T11",
+        "T15",
+        "T16",
+        "T23"
+      ],
+      "status": "planned",
+      "issue": 7,
+      "parent_issue": 2,
+      "prs": []
+    },
+    {
+      "id": "T19",
+      "track_id": "t19_methods_translation_20261204",
+      "title": "Broader methods and clinical translation papers",
+      "path": "conductor/tracks/t19_methods_translation_20261204",
+      "depends_on": [
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T16",
+        "T18",
+        "T22"
+      ],
+      "status": "planned",
+      "issue": 5,
+      "parent_issue": 2,
+      "prs": []
+    },
+    {
+      "id": "T20",
+      "track_id": "t20_medallion_core_20261204",
+      "title": "Rust-first medallion vertical slice",
+      "path": "conductor/tracks/t20_medallion_core_20261204",
+      "depends_on": [
+        "T01",
+        "T02",
+        "T04",
+        "T15"
+      ],
+      "status": "planned",
+      "issue": 4,
+      "parent_issue": 2,
+      "prs": []
+    },
+    {
+      "id": "T21",
+      "track_id": "t21_software_release_20261204",
+      "title": "Research software release and adoption",
+      "path": "conductor/tracks/t21_software_release_20261204",
+      "depends_on": [
+        "T03",
+        "T10",
+        "T20",
+        "T17",
+        "T24"
+      ],
+      "status": "planned",
+      "issue": 6,
+      "parent_issue": 1,
+      "prs": []
+    },
+    {
+      "id": "T22",
+      "track_id": "t22_registry_ontology_20261204",
+      "title": "International cancer registry data ontology",
+      "path": "conductor/tracks/t22_registry_ontology_20261204",
+      "depends_on": [
+        "T04",
+        "T05",
+        "T15"
+      ],
+      "status": "planned",
+      "issue": 8,
+      "parent_issue": 2,
+      "prs": []
+    },
+    {
+      "id": "T23",
+      "track_id": "t23_benchmark_comparison_20261204",
+      "title": "Cancer extraction benchmark and initial comparative study",
+      "path": "conductor/tracks/t23_benchmark_comparison_20261204",
+      "depends_on": [
+        "T06",
+        "T07",
+        "T08",
+        "T09",
+        "T10",
+        "T11",
+        "T22",
+        "T24",
+        "T25",
+        "T26",
+        "T27"
+      ],
+      "status": "planned",
+      "issue": 7,
+      "parent_issue": 2,
+      "prs": []
+    },
+    {
+      "id": "T24",
+      "track_id": "t24_neurosymbolic_20261204",
+      "title": "Neurosymbolic standards and clinical evidence inference",
+      "path": "conductor/tracks/t24_neurosymbolic_20261204",
+      "depends_on": [
+        "T20",
+        "T22",
+        "T09",
+        "T15",
+        "T27"
+      ],
+      "status": "planned",
+      "issue": 9,
+      "parent_issue": 2,
+      "prs": []
+    },
+    {
+      "id": "T25",
+      "track_id": "t25_hosted_research_20261204",
+      "title": "GitHub Actions-native execution and no-cost source admission",
+      "path": "conductor/tracks/t25_hosted_research_20261204",
+      "depends_on": [
+        "T03",
+        "T02",
+        "T01",
+        "T30"
+      ],
+      "status": "planned",
+      "issue": 10,
+      "parent_issue": 1,
+      "prs": []
+    },
+    {
+      "id": "T26",
+      "track_id": "t26_digital_registrar_replication_20261204",
+      "title": "Digital Registrar independent replication and error taxonomy",
+      "path": "conductor/tracks/t26_digital_registrar_replication_20261204",
+      "depends_on": [
+        "T05",
+        "T15",
+        "T25"
+      ],
+      "status": "planned",
+      "issue": 11,
+      "parent_issue": 2,
+      "prs": []
+    },
+    {
+      "id": "T27",
+      "track_id": "t27_semantic_retrieval_nlp_20261204",
+      "title": "Embeddings, graph retrieval, entity linking, NLI and statistical learning",
+      "path": "conductor/tracks/t27_semantic_retrieval_nlp_20261204",
+      "depends_on": [
+        "T20",
+        "T22",
+        "T09",
+        "T15"
+      ],
+      "status": "planned",
+      "issue": 9,
+      "parent_issue": 2,
+      "prs": []
+    },
+    {
+      "id": "T28",
+      "track_id": "t28_multilingual_alignment_20261204",
+      "title": "Multilingual clinical extraction and semantic alignment",
+      "path": "conductor/tracks/t28_multilingual_alignment_20261204",
+      "depends_on": [
+        "T22",
+        "T27",
+        "T25"
+      ],
+      "status": "planned",
+      "issue": 12,
+      "parent_issue": 2,
+      "prs": []
+    },
+    {
+      "id": "T29",
+      "track_id": "t29_molecular_pharmcat_20261204",
+      "title": "Molecular oncology evidence and germline PharmCAT interface",
+      "path": "conductor/tracks/t29_molecular_pharmcat_20261204",
+      "depends_on": [
+        "T13",
+        "T22",
+        "T24",
+        "T25"
+      ],
+      "status": "planned",
+      "issue": 13,
+      "parent_issue": 2,
+      "prs": []
+    },
+    {
+      "id": "T30",
+      "track_id": "t30_traceability_hosted_20261204",
+      "title": "Conductor and GitHub issue/PR reconciliation",
+      "path": "conductor/tracks/t30_traceability_hosted_20261204",
+      "depends_on": [
+        "T01",
+        "T03"
+      ],
+      "status": "planned",
+      "issue": 10,
+      "parent_issue": 1,
+      "prs": []
+    }
+  ]
+}

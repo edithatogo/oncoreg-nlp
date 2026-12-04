@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "environment_configuration": false,
+  "devcontainer": "optional",
+  "template_repository": false,
+  "rationale": {
+    "environment_configuration": "Bootstrap has no application environment variables; document configuration before adopting model workers or remote storage.",
+    "devcontainer": "Optional; qualify exact native toolchain before adoption."
+  }
+}
