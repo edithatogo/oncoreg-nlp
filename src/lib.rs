@@ -200,7 +200,12 @@ pub fn score_universe<'a>(
         if row.reference == Reference::Unassessed && matches!(prediction, Prediction::Value(_)) {
             result.unassessed_value_rows += 1;
         }
-        cells.push(Cell::new(row.case_id, row.field_id, row.reference, prediction));
+        cells.push(Cell::new(
+            row.case_id,
+            row.field_id,
+            row.reference,
+            prediction,
+        ));
     }
     result.score = score(&cells)?;
     result.out_of_universe_rows = emitted.len();

@@ -68,7 +68,11 @@ fn duplicates_are_rejected_even_for_unassessed_gold_and_extra_predictions() {
 
 #[test]
 fn malformed_extra_predictions_and_empty_gold_fail_closed() {
-    let gold = [ReferenceCell::new("fictional-a", "a", Reference::Unavailable)];
+    let gold = [ReferenceCell::new(
+        "fictional-a",
+        "a",
+        Reference::Unavailable,
+    )];
     let empty_value = PredictionCell::new("fictional-b", "a", Prediction::Value(" "));
     let blank_id = PredictionCell::new("fictional-b", " ", Prediction::Unavailable);
     assert_eq!(
@@ -84,7 +88,11 @@ fn malformed_extra_predictions_and_empty_gold_fail_closed() {
 
 #[test]
 fn explicit_missing_marker_and_omitted_row_have_same_scoring_but_distinct_audit() {
-    let gold = [ReferenceCell::new("fictional-a", "a", Reference::Observed("A"))];
+    let gold = [ReferenceCell::new(
+        "fictional-a",
+        "a",
+        Reference::Observed("A"),
+    )];
     let explicit = score_universe(
         &gold,
         &[PredictionCell::new("fictional-a", "a", Prediction::Missing)],

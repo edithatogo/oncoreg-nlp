@@ -1,9 +1,11 @@
 {
   "track_id": "t26_digital_registrar_replication_20261204",
   "type": "feature",
-  "status": "new",
+  "status": "in_progress",
   "progress": 0,
   "issue": 11,
   "parent_issue": 2,
-  "prs": []
+  "prs": [
+    14
+  ]
 }

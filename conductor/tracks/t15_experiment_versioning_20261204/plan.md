@@ -3,7 +3,7 @@
 Status: proposed; verify current base and scope before edits.
 
 ## Phase 1 — Qualification and implementation
-- [ ] T15.01 Implement canonical immutable run manifest, split IDs, exact model/weight/lock/prompt/mapping/evaluator hashes and deterministic seeds
+- [~] T15.01 Implement canonical immutable run manifest, split IDs, exact model/weight/lock/prompt/mapping/evaluator hashes and deterministic seeds — synthetic-only control-plane implementation and six focused tests passed locally. Nine focused tests now pass, including actual synthetic role-manifest byte verification. Real source permission, referenced data/weight bytes, exact hosted execution, attempt lineage and artifact evidence remain unqualified.
 - [ ] T15.02 Use JSONL plus optional Parquet/DuckDB for approved derived outputs; hashes, separate attempts, no overwrite
 - [ ] T15.03 Add replay, drift, missing provenance, nondeterminism/tolerance and aggregate report tests; safe output release gate
 
