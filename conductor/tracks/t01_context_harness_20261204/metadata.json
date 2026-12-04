@@ -1,0 +1,9 @@
+{
+  "track_id": "t01_context_harness_20261204",
+  "type": "hardening",
+  "status": "in_progress",
+  "progress": 0,
+  "issue": 1,
+  "parent_issue": null,
+  "prs": []
+}

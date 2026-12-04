@@ -1,0 +1,7 @@
+# Contributing
+
+Start with [Conductor](conductor/index.md) and [AGENTS.md](AGENTS.md). Select one ready track and isolated branch, use test-first development, and submit a scoped PR with exact evidence. No mandatory second reviewer. Do not post patient material in issues or PRs.
+
+The current bootstrap uses Git and Python stdlib: `python scripts/verify.py`. Once the Rust toolchain is qualified, run `cargo fmt --all --check`, `cargo clippy --workspace --all-targets --all-features --locked -- -D warnings`, `cargo test --workspace --all-features --locked` and the full receipt harness. Use focused tests while iterating. Rust runtime and hosted gates are not yet qualified. See [architecture](docs/architecture.md), [adoption gates](docs/github-adoption.md), [privacy](PRIVACY.md) and [security](SECURITY.md). Before any transfer use installed pinned central guards and exact source/destination review; no bypass.
+
+The first native candidate is `oncoreg-research`. On an approved checkout run `cargo test --workspace --locked --offline` and `cargo fmt --all --check`; the `Native research smoke` Actions workflow runs exact toolchain, Clippy and lock checks. Neither Rust nor hosted execution has yet been qualified. Synthetic tests only; no clinical data. The Python source-inventory harness allows Rust source only in `src/` and `tests/` plus the root Cargo.lock; it remains an inventory check, not a privacy approval.

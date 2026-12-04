@@ -1,0 +1,9 @@
+{
+  "track_id": "t00_bootstrap_20261204",
+  "type": "hardening",
+  "status": "in_progress",
+  "progress": 25,
+  "issue": 1,
+  "parent_issue": null,
+  "prs": []
+}

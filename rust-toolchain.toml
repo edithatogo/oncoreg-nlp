@@ -1,0 +1,5 @@
+[toolchain]
+# Candidate from the owner's Kairos repository; qualify this exact toolchain in Actions.
+channel = "1.99.1"
+profile = "minimal"
+components = ["rustfmt", "clippy"]

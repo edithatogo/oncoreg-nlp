@@ -1,0 +1,1 @@
+Research prototype only. Use an approved private route for privacy/security concerns; do not provide clinical cases or request patient-care advice in public issues. Repository support route is not active before GitHub adoption.

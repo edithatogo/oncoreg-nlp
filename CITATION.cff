@@ -1,0 +1,7 @@
+cff-version: 1.2.0
+message: "If using the eventual released software, cite its verified release metadata."
+title: "oncoreg-nlp (working title)"
+type: software
+authors:
+  - name: "oncoreg-nlp project (author metadata to be confirmed before release)"
+license: Apache-2.0

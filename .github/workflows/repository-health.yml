@@ -1,0 +1,48 @@
+name: Repository Health
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: repository-health-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  alint:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          submodules: false
+      - uses: sigstore/cosign-installer@756fe2d284c7292c4e9b62c8a28f1e5629c59532
+      - uses: asamarts/alint@5054852d00d47affc9ea71440240147d9999f4d3
+        env:
+          ALINT_REQUIRE_VERIFY: '1'
+  repohealth:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+          submodules: false
+      - name: Report advisory repository health
+        shell: bash
+        env:
+          REPOHEALTH_VERSION: '0.5.3'
+          REPOHEALTH_SHA256: 68a2fee769ae8f3652d503d07508a91ec1cf73c8463b6846d030762f6d2459d2
+        run: |
+          set -euo pipefail
+          dir=$(mktemp -d "$RUNNER_TEMP/repohealth.XXXXXX")
+          trap 'rm -rf -- "$dir"' EXIT
+          curl --fail --silent --show-error --location --retry 2 --max-time 60 --proto '=https' --proto-redir '=https' \
+            --output "$dir/tool.tgz" "https://github.com/spbuilds/repohealth/releases/download/v${REPOHEALTH_VERSION}/repohealth_${REPOHEALTH_VERSION}_linux_amd64.tar.gz"
+          printf '%s  %s\n' "$REPOHEALTH_SHA256" "$dir/tool.tgz" | sha256sum --check --strict
+          tar -xzOf "$dir/tool.tgz" repohealth > "$dir/repohealth"
+          chmod 0755 "$dir/repohealth"
+          "$dir/repohealth" . --format markdown | tee -a "$GITHUB_STEP_SUMMARY"

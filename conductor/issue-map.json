@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "repository": "edithatogo/oncoreg-nlp",
+  "observed_base": "c7bcb54bb840cb23e33c1c492bfa32195bff315c",
+  "as_of": "2026-12-04",
+  "native_sub_issue_status": "unsupported_by_current_connector_not_verified",
+  "parents": [
+    {
+      "issue": 1,
+      "linked_children": [
+        6,
+        10
+      ]
+    },
+    {
+      "issue": 2,
+      "linked_children": [
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        11,
+        12,
+        13
+      ]
+    }
+  ],
+  "work_packages": [
+    {
+      "issue": 1,
+      "parent_issue": null,
+      "track_ids": [
+        "T00",
+        "T01",
+        "T02",
+        "T03"
+      ],
+      "url": "https://github.com/edithatogo/oncoreg-nlp/issues/1",
+      "prs": []
+    },
+    {
+      "issue": 3,
+      "parent_issue": 2,
+      "track_ids": [
+        "T04",
+        "T05",
+        "T06",
+        "T15"
+      ],
+      "url": "https://github.com/edithatogo/oncoreg-nlp/issues/3",
+      "prs": []
+    },
+    {
+      "issue": 4,
+      "parent_issue": 2,
+      "track_ids": [
+        "T07",
+        "T08",
+        "T09",
+        "T10",
+        "T11",
+        "T20"
+      ],
+      "url": "https://github.com/edithatogo/oncoreg-nlp/issues/4",
+      "prs": []
+    },
+    {
+      "issue": 5,
+      "parent_issue": 2,
+      "track_ids": [
+        "T12",
+        "T13",
+        "T14",
+        "T16",
+        "T19"
+      ],
+      "url": "https://github.com/edithatogo/oncoreg-nlp/issues/5",
+      "prs": []
+    },
+    {
+      "issue": 6,
+      "parent_issue": 1,
+      "track_ids": [
+        "T17",
+        "T21"
+      ],
+      "url": "https://github.com/edithatogo/oncoreg-nlp/issues/6",
+      "prs": []
+    },
+    {
+      "issue": 7,
+      "parent_issue": 2,
+      "track_ids": [
+        "T18",
+        "T23"
+      ],
+      "url": "https://github.com/edithatogo/oncoreg-nlp/issues/7",
+      "prs": []
+    },
+    {
+      "issue": 8,
+      "parent_issue": 2,
+      "track_ids": [
+        "T22"
+      ],
+      "url": "https://github.com/edithatogo/oncoreg-nlp/issues/8",
+      "prs": []
+    },
+    {
+      "issue": 9,
+      "parent_issue": 2,
+      "track_ids": [
+        "T24",
+        "T27"
+      ],
+      "url": "https://github.com/edithatogo/oncoreg-nlp/issues/9",
+      "prs": []
+    },
+    {
+      "issue": 10,
+      "parent_issue": 1,
+      "track_ids": [
+        "T25",
+        "T30"
+      ],
+      "url": "https://github.com/edithatogo/oncoreg-nlp/issues/10",
+      "prs": []
+    },
+    {
+      "issue": 11,
+      "parent_issue": 2,
+      "track_ids": [
+        "T26"
+      ],
+      "url": "https://github.com/edithatogo/oncoreg-nlp/issues/11",
+      "prs": []
+    },
+    {
+      "issue": 12,
+      "parent_issue": 2,
+      "track_ids": [
+        "T28"
+      ],
+      "url": "https://github.com/edithatogo/oncoreg-nlp/issues/12",
+      "prs": []
+    },
+    {
+      "issue": 13,
+      "parent_issue": 2,
+      "track_ids": [
+        "T29"
+      ],
+      "url": "https://github.com/edithatogo/oncoreg-nlp/issues/13",
+      "prs": []
+    }
+  ],
+  "observed_open_prs": [],
+  "note": "Issues #1 and #2 have explicit linked checklists; native GitHub sub-issue relationships not created. PR references added only when actual PR exists."
+}

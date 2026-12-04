@@ -1,0 +1,17 @@
+name: Community Standards
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: community-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  community:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: edithatogo/repository-standards/.github/actions/community-standards@57e4a2ef8ed8b0739ab9070d64bc7a41a400a6f8

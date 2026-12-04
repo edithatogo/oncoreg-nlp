@@ -1,0 +1,19 @@
+# GitHub Actions-first research contract
+
+Owner selected hosted-first operation with ChatGPT connected to GitHub. No developer workstation dependency for execution after reviewed source bootstrap; pre-transfer source guard still mandatory. All workflows listed below are planned capabilities, not active jobs. T25 qualifies them before real sources are acquired. Public repo stays public and code Apache-2.0. No paid data. Prefer no paid compute or inference; any such costs require explicit separate authorization.
+
+| Workflow family | Trigger and trust | Output |
+|---|---|---|
+| ci | pull_request, push main; read-only, synthetic only, exact checkout, no secrets | tests, lint, coverage, community, privacy and repository-health evidence |
+| discover | schedule/manual on trusted ref; metadata-only public sources | candidate inventory, coverage, source revision observations |
+| admit/acquire | manual on reviewed ref, allowlisted manifest, scoped approved environment | rights/privacy/host permission receipt; HF private staging only if admitted |
+| qualify-model | manual pinned model manifest, no remote code by default | resource and functional synthetic canary, exact runtime lock |
+| benchmark | manual reviewed freeze manifest; bounded matrix shards, CPU first | safe per-shard completion/digest, aggregate results; no raw clinical artifacts |
+| analyse | exact frozen results, deterministic Julia/Rust/Python | approved summary metrics, tables and plots |
+| release | explicit owner-controlled reviewed tag or dispatch | signed/checksummed permitted artifacts, source citation and provenance |
+
+Use native Actions job matrix, reusable pinned workflows and repository-standard receipts, not custom scheduler. Validate enums and immutable SHA/digests rather than interpolate user inputs in commands. For each run bind source SHA, workflow identity, toolchain/locks, runner/OS, dataset and model revisions/checksums, ontology and rules, split/seed, command and aggregate result digest; include distinct attempt IDs. Protect secrets and avoid echoing raw values. No patient or restricted documents, text, identifiers, prompts, model outputs or logs in GitHub artifacts, cache or PR. Only source-specific approved public datasets or synthetic inputs may run on public hosted runners; restricted data held or separately approved isolated infrastructure. No cloud or HF transfer without source permission. Store private data/output only in approved governed locations; HF namespace is not inherently permitted. Run bounded CPU pilot before bulk; chunk by immutable manifest and resume only verified shards; no automatic retries on writes or rule changes. Explicitly report missing resources, unexecuted model arms, rate limits and no-cost capacity. Use approved connector to read Actions receipts and reconcile issues/PRs. If dispatch is unavailable to the connector, use approved workflow triggers (PR/push) or owner dispatch; do not fabricate execution. Do not enable privileged PR actions or auto-publication.
+
+For zero-fee candidate admission, track acquisition price separately from compute/storage, upstream origin country separately from publisher location, and each source access, hosted processing, derivative and redistribution permission independently. Stop before any data purchase. For actual public runs, prefer source-side download and in-job processing over republishing; HF staging is allowed only for individually approved assets, not merely because an account is connected.
+
+Initial synthetic-only candidate: `.github/workflows/native-research-smoke.yml` pins the compiler candidate and checks Cargo.lock, formatting, Clippy and tests without model weights or data. Once the shared source guard permits transfer, qualify this job on the exact PR head; full coverage, supply-chain and research gates remain separately required. Native checks must fail visibly if the toolchain cannot be installed. No automatic release or acquisition.
