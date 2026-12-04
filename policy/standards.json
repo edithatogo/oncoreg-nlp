@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "status": "proposed_unenrolled",
+  "status": "registry_enrolled_consumer_qualification_pending",
   "repository": "edithatogo/oncoreg-nlp",
   "archetype": "rust",
   "additional_controls": [
     "data-pipeline",
     "research-paper"
   ],
-  "risk_profile": "high_risk_proposed",
+  "risk_profile": "high_risk",
   "sole_developer": true,
   "mandatory_human_approvals": 0,
   "standards_revision": "57e4a2ef8ed8b0739ab9070d64bc7a41a400a6f8",
@@ -16,5 +16,7 @@
   "destination": "public_owner_selected_pretransfer_held",
   "source_scope": "authored source only",
   "remote_writer": false,
-  "automerge": false
+  "automerge": false,
+  "registry_enrolment_revision": "b7fd76363f1d05edb439d31614c6096c0c56e8bc",
+  "conflict_observer_candidate_revision": "fa5fe5ca69d4746cdd3d2d6577b07d4d7881f33b"
 }

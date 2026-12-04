@@ -3,7 +3,7 @@
 Status: proposed; verify current base and scope before edits.
 
 ## Phase 1 — Qualification and implementation
-- [ ] T05.01 Audit TCGA-Reports and original PDF linkage, permissions, identifiers, template/patient duplication and training overlap; do not treat OCR text as gold
+- [~] T05.01 Audit TCGA-Reports and original PDF linkage, permissions, identifiers, template/patient duplication and training overlap; do not treat OCR text as gold — Metadata-only observations completed for the TCGA text release, Git archive identity and original PDF policy; actual files, rights, linkage and leakage remain held.
 - [ ] T05.02 Audit ClinOCR-Bench, RealDocBench, RCPA/ICCR exemplars, RadGraph-XL and other candidates; access/redistribution/rights per file
 - [ ] T05.03 Generate synthetic-only independent train/dev/test fixtures; split by patient/case/template/institution/time as applicable
 - [ ] T05.04 Plan ethics/custodian/data sovereignty for AU/NZ external validation; manifest exact revisions/digests and independent groups

@@ -3,7 +3,7 @@
 Status: proposed. [Issue #11](https://github.com/edithatogo/oncoreg-nlp/issues/11).
 
 ## Phase 1 — Qualification and implementation
-- [ ] T26.01 Pin publication-compatible source, schemas, MIT notices, configuration, model variants, exact Zenodo file/record versions, upstream source and restrictions; distinguish current observed HEAD from paper version.
+- [~] T26.01 Pin publication-compatible source, schemas, MIT notices, configuration, model variants, exact Zenodo file/record versions, upstream source and restrictions; distinguish current observed HEAD from paper version. — Paper-linked record 20263897 selected; separate 20263861 archive metadata differ. Observed current upstream code identity; publication-compatible revision, rights and actual assets remain unresolved.
 - [ ] T26.02 Reconstruct cohort eligibility and per-organ/cascade/scalar/nested scope, original null/unknown semantics, case-field aggregation and scoring; fixture-test the metric against independently computed expected values.
 - [ ] T26.03 Audit TCGA PDF/text and 150/242 versions, patient/template/document overlap, label provenance and contamination; freeze test-only benchmark and independently adjudicated reference extension.
 - [ ] T26.04 Reproduce published output scoring where inputs are admitted; measure CPU feasibility of exact model/quantization and keep any GPU-unreproduced arm explicitly published-only.

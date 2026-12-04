@@ -32,3 +32,7 @@ Study 1 tests the incremental value of visual structure, retrieval, entity/relat
 
 ## Research-first reuse decision
 Do not recreate the schema-first Digital Registrar application or its GUI. Try the upstream CLI and scoring utilities at the paper-compatible revision; inspect rights and resource feasibility. Reuse qualified extractors or schema definitions directly via a file/process boundary. Write an independent scoring implementation only if required for verification, interoperability or novel endpoints. If the existing approach is sufficient for a target registry task, document that result and redirect implementation to the clinically important residual error classes. A valid null comparison is publishable evidence, not a requirement to invent a competing method.
+
+## Source selection checkpoint
+
+Use the paper-linked Zenodo record 20263897 for the primary replication after admission. Record 20263861 and historical TCGA-150 remain separate candidates. See [metadata and version observations](tcga-replication-source-observation.md); current upstream code HEAD is not established as the paper-compatible release. Compare published-output replay before repeating expensive inference.

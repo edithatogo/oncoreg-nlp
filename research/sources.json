@@ -922,6 +922,28 @@
       "rights": "unverified",
       "clinical_use": "not_authorised",
       "redistribution": "not_authorised"
+    },
+    {
+      "id": "tcga-mendeley-v1",
+      "url": "https://doi.org/10.17632/hyg5xkznpx.1",
+      "purpose": "Published TCGA-Reports machine-readable text release; link to original PDF subject to admission",
+      "status": "candidate",
+      "revision": null,
+      "sha256": null,
+      "rights": "unverified",
+      "clinical_use": "not_authorised",
+      "redistribution": "not_authorised"
+    },
+    {
+      "id": "tcga-tnm-2024",
+      "url": "https://doi.org/10.1038/s41467-024-53190-9",
+      "purpose": "Staging extraction comparator; distinguish clinical metadata labels from document-level gold",
+      "status": "candidate",
+      "revision": null,
+      "sha256": null,
+      "rights": "unverified",
+      "clinical_use": "not_authorised",
+      "redistribution": "not_authorised"
     }
   ]
 }

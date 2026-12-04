@@ -10,7 +10,9 @@
       "status": "in_progress",
       "issue": 1,
       "parent_issue": null,
-      "prs": []
+      "prs": [
+        14
+      ]
     },
     {
       "id": "T01",
@@ -23,7 +25,9 @@
       "status": "in_progress",
       "issue": 1,
       "parent_issue": null,
-      "prs": []
+      "prs": [
+        14
+      ]
     },
     {
       "id": "T02",
@@ -36,7 +40,9 @@
       "status": "planned",
       "issue": 1,
       "parent_issue": null,
-      "prs": []
+      "prs": [
+        14
+      ]
     },
     {
       "id": "T03",
@@ -46,10 +52,13 @@
       "depends_on": [
         "T02"
       ],
-      "status": "planned",
+      "status": "in_progress",
       "issue": 1,
       "parent_issue": null,
-      "prs": []
+      "prs": [
+        14,
+        15
+      ]
     },
     {
       "id": "T04",
@@ -74,7 +83,7 @@
         "T04",
         "T25"
       ],
-      "status": "planned",
+      "status": "in_progress",
       "issue": 3,
       "parent_issue": 2,
       "prs": []
@@ -224,7 +233,7 @@
         "T04",
         "T05"
       ],
-      "status": "planned",
+      "status": "in_progress",
       "issue": 3,
       "parent_issue": 2,
       "prs": []
@@ -253,10 +262,12 @@
         "T03",
         "T15"
       ],
-      "status": "planned",
+      "status": "in_progress",
       "issue": 6,
       "parent_issue": 1,
-      "prs": []
+      "prs": [
+        15
+      ]
     },
     {
       "id": "T18",
@@ -360,10 +371,12 @@
         "T26",
         "T27"
       ],
-      "status": "planned",
+      "status": "in_progress",
       "issue": 7,
       "parent_issue": 2,
-      "prs": []
+      "prs": [
+        14
+      ]
     },
     {
       "id": "T24",
@@ -396,7 +409,9 @@
       "status": "planned",
       "issue": 10,
       "parent_issue": 1,
-      "prs": []
+      "prs": [
+        14
+      ]
     },
     {
       "id": "T26",
@@ -408,10 +423,12 @@
         "T15",
         "T25"
       ],
-      "status": "planned",
+      "status": "in_progress",
       "issue": 11,
       "parent_issue": 2,
-      "prs": []
+      "prs": [
+        14
+      ]
     },
     {
       "id": "T27",
@@ -469,10 +486,12 @@
         "T01",
         "T03"
       ],
-      "status": "planned",
+      "status": "in_progress",
       "issue": 10,
       "parent_issue": 1,
-      "prs": []
+      "prs": [
+        14
+      ]
     }
   ]
 }
