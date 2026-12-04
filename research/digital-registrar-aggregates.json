@@ -1,0 +1,33 @@
+{
+  "source_doi": "10.3390/diagnostics16111644",
+  "scope": "published_aggregate_arithmetic_only",
+  "internal": {
+    "reports": 893,
+    "runs": 30,
+    "confusion": {"tp": 684, "fn": 1, "fp": 37, "tn": 171},
+    "reported_majority_bp": {"accuracy": 9574, "sensitivity": 9985, "specificity": 8221},
+    "pooled_correct": 25632,
+    "pooled_total": 26790,
+    "reported_pooled_bp": 9568,
+    "organs": [
+      {"organ": "prostate", "fields": 25, "accuracy_bp": 9536},
+      {"organ": "colorectal", "fields": 20, "accuracy_bp": 9396},
+      {"organ": "esophagus", "fields": 16, "accuracy_bp": 9341},
+      {"organ": "thyroid", "fields": 19, "accuracy_bp": 9306},
+      {"organ": "breast", "fields": 26, "accuracy_bp": 9303},
+      {"organ": "lung", "fields": 20, "accuracy_bp": 9145},
+      {"organ": "liver", "fields": 17, "accuracy_bp": 9120},
+      {"organ": "pancreas", "fields": 15, "accuracy_bp": 9000},
+      {"organ": "stomach", "fields": 18, "accuracy_bp": 8945},
+      {"organ": "cervix", "fields": 16, "accuracy_bp": 8935}
+    ],
+    "reported_macro_bp": 9203
+  },
+  "external": {
+    "reports": 242,
+    "runs": 22,
+    "reported_organ_macro_bp": 7748,
+    "reported_caveat_excluded_bp": 8802,
+    "status": "reported_only"
+  }
+}

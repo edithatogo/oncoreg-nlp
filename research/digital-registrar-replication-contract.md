@@ -1,0 +1,33 @@
+# T26: published aggregate audit and candidate upstream replay
+
+The reference is Chow et al., *Diagnostics* 2026;16:1644, https://doi.org/10.3390/diagnostics16111644 ([full text](https://pmc.ncbi.nlm.nih.gov/articles/PMC13257040/)). The accompanying JSON records numerical facts from sections 3.2 and 3.9 and Tables 4 and 5. The article is CC BY 4.0; the authored audit code is Apache-2.0. This is not a copy of the TCGA dataset, predictions or clinical labels.
+
+## Executed arithmetic audit
+
+`python scripts/audit_published_aggregates.py` checks published aggregate counts and rounded per-organ estimates; `python -m unittest discover -s tests -p test_published_aggregates.py -v` runs the independent acceptance and malformed-input controls. Accuracy estimates use integer basis points of the proportion (9574 = 95.74%).
+
+| Estimand | Arithmetic from published aggregates | Result |
+| --- | --- | --- |
+| Internal report-majority eligibility accuracy | 855/893 | 95.74% |
+| Internal report-majority sensitivity | 684/685 | 99.85% |
+| Internal report-majority specificity | 171/208 | 82.21% |
+| Internal pooled eligibility accuracy | 25632/26790 | 95.68% |
+| Internal organ-macro scalar accuracy | Unweighted mean of ten displayed percentages, 192 organ-field definitions | 92.03% (after rounding) |
+
+Table 4 displays report-level counts although its caption describes pooled runs. Preserve the report-level interpretation supported by section 3.2, and treat the pooled case-run summary as descriptive, not 26,790 independent reports. Table 1's 694 initially eligible cases and the committee-resolved 685 in section 3.2 are distinct published counts; the nine-report transition cannot be reconstructed from aggregate figures alone. Do not assume a reason. Table 5's reported macro rounds consistently with the displayed estimates; unrounded case-field scores, nested outcomes, and clustering cannot be recovered from this check. External 77.48% organ macro and 88.02% caveat-excluded case-field sensitivity analysis remain **reported only**, with different scopes/aggregation. No model superiority or full score reproduction is asserted.
+
+## Exact upstream candidates
+
+The paper identifies 21 May 2026 as the code access date. GitHub history shows a substantial research/core split that day. Retain these separate candidates, not claims of the original execution identity:
+
+| Candidate | Immutable revision | Reason |
+| --- | --- | --- |
+| Pre-reorganisation research evaluator | [98168be4c23ea84661cdd2838297437033241885](https://github.com/kblab2024/digitalregistrar/tree/98168be4c23ea84661cdd2838297437033241885) | Full `scripts/eval/cli.py` with cascade entry point; before restructuring |
+| Access-date end-of-day | [d9e8588d0055c7ef26af375351377e1c8dcfc095](https://github.com/kblab2024/digitalregistrar/tree/d9e8588d0055c7ef26af375351377e1c8dcfc095) | Moves research components to attic; not an equivalent command surface |
+| Publication-date candidate | [7c2a508d87795d5049828ad92d1bfc236e847d9f](https://github.com/kblab2024/digitalregistrar/tree/7c2a508d87795d5049828ad92d1bfc236e847d9f) | Release preparation; dependency changes |
+
+Pre-reorganisation tree `e89eef3aa0ab2fb879d0f7c40505e5d4a1a4a81c`: evaluation CLI blob `8ab92f470da10998ff71f3f1a64be9ca782c25af`, organ-map blob `f81b2b2c1c712c62308b71083f680425a55341f9`, project blob `09138175d20103d7ad2c866f4276a20495974af5`, lock blob `d51a385f730b87b1cced12200ff8531d74813821`. These provider Git identities are not verified payload SHA-256. The candidate has a vendored TNM wheel: inspect rights and integrity, and isolate a minimal evaluator environment before any execution. Do not install the full GPU benchmark extra for aggregate replay if unnecessary.
+
+## Next execution gate
+
+Use the original cascade CLI (`python -m scripts.eval.cli cascade --help`) in a qualified isolated environment at the research candidate revision, then validate dummy-fixture command and output contracts before any actual corpus is admitted. Preserve original eligibility, organ and case-field scope, the actual seed/run IDs, adjudication version, nested matching, and all missingness/caveat rules; reconcile the article's external organ count with the older code's five numeric organ categories and separate Others, rather than assign a guessed mapping. Publication-date correspondence is unverified. Use the paper-linked 20263897 archive first only after source-specific rights/privacy/hosting admission, exact archive bytes and membership verified. No patient data, model inference, paid compute, raw logs or HF transfer in this increment.
