@@ -114,10 +114,12 @@
         "T15",
         "T20"
       ],
-      "status": "planned",
+      "status": "in_progress",
       "issue": 4,
       "parent_issue": 2,
-      "prs": []
+      "prs": [
+        20
+      ]
     },
     {
       "id": "T08",
@@ -316,10 +318,12 @@
         "T04",
         "T15"
       ],
-      "status": "planned",
+      "status": "in_progress",
       "issue": 4,
       "parent_issue": 2,
-      "prs": []
+      "prs": [
+        20
+      ]
     },
     {
       "id": "T21",

@@ -1,0 +1,62 @@
+name: Document baseline canary
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/document-baseline-canary.yml'
+      - 'scripts/document_baseline.py'
+      - 'tests/test_document_baseline.py'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/document-baseline-canary.yml'
+      - 'scripts/document_baseline.py'
+      - 'tests/test_document_baseline.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: document-baseline-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  document-baseline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          submodules: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.13.5'
+      - name: Inspect native document tool and package availability
+        run: |
+          set -euo pipefail
+          for tool in pdfinfo pdftotext pdftoppm tesseract; do
+            if command -v "$tool" >/dev/null; then
+              printf '%s available\n' "$tool"
+            else
+              printf '%s unavailable\n' "$tool"
+            fi
+          done
+          sudo apt-get update
+          apt-cache policy poppler-utils tesseract-ocr tesseract-ocr-eng
+      - name: Install observed exact signed Ubuntu package candidates
+        run: |
+          set -euo pipefail
+          sudo apt-get install -y --no-install-recommends \
+            poppler-utils=24.02.0-1ubuntu9.11 \
+            tesseract-ocr=5.3.4-1build5 \
+            tesseract-ocr-eng=1:4.1.0-2
+          dpkg-query -W poppler-utils tesseract-ocr tesseract-ocr-eng
+      - name: Qualify fixed fictional document with installed native tools
+        run: |
+          set -euo pipefail
+          python -B scripts/document_baseline.py > "$RUNNER_TEMP/document-baseline.json"
+          cat "$RUNNER_TEMP/document-baseline.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: document-baseline-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/document-baseline.json
+          if-no-files-found: error
+          retention-days: 14
