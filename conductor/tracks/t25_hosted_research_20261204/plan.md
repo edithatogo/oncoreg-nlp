@@ -11,7 +11,7 @@ Status: proposed. [Issue #10](https://github.com/edithatogo/oncoreg-nlp/issues/1
 - [ ] T25.06 Stage rights-cleared downloads into user HF namespace after independent privacy review and scoped write token; verify destination file hashes, licences and dataset cards; do not mirror gated data; retain pointer when redistribution blocked.
 - [ ] T25.07 Run CPU feasibility/resource pilot before bulk inference; batch/shard by stable IDs, deterministic seeds, bounded retries, quotas, restart from manifest, safe checkpoint state and non-overwriting result IDs; no GPU/paid runners without approval.
 - [ ] T25.08 Publish only reviewed safe aggregate receipts; no clinical text, images, source IDs, prompts, raw outputs, private cache or unreviewed model metadata in logs/artifacts. Public runner only if rights and governance explicitly permit; otherwise hold or separately approved isolated runner.
-- [ ] T25.09 Capture Actions run/job IDs, source SHA, environment, tool versions, dataset/model/ontology hashes, coverage/limits and status; expose read-only summaries for ChatGPT GitHub connector; no auto-merging unverified results or release.
+- [~] T25.09 Capture Actions run/job IDs, source SHA, environment, tool versions, dataset/model/ontology hashes, coverage/limits and status; expose read-only summaries for ChatGPT GitHub connector; no auto-merging unverified results or release. Fixed synthetic aggregate receipt and exact replay added to existing native smoke job; hosted qualification pending.
 - [ ] T25.10 Verify negative paths, unavailable compute and unavailable HF writes fail visibly; distinguish not-executed/partial/fail/pass, and recover by rerunning exact approved manifest with new attempt identity.
 
 
