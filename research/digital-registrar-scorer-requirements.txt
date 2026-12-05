@@ -1,0 +1,7 @@
+# Linux x86_64 CPython 3.13.5, wheel-only subset of upstream uv.lock
+# at 98168be4c23ea84661cdd2838297437033241885, blob d51a385f730b87b1cced12200ff8531d74813821.
+# No extractor, LLM, CUDA, vendored TNM wheel or additional research extras.
+pandas==3.0.3 --hash=sha256:a4eeb6830daf35a71cc09649bd823e2b542dac246cdee9614c6e4bd65028cd6a
+numpy==2.4.6 --hash=sha256:a7830bab239b79cda9c08c2da014761cafb48da6150e1da17ac06283f43b6089
+python-dateutil==2.9.0.post0 --hash=sha256:a8b2bc7bffae282281c8140a97d3aa9c14da0b136dfe83f850eea9a5f7470427
+six==1.17.0 --hash=sha256:4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274
