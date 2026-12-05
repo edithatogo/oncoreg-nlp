@@ -1,11 +1,13 @@
 {
   "track_id": "t25_hosted_research_20261204",
   "type": "feature",
-  "status": "new",
+  "status": "in_progress",
   "progress": 0,
   "issue": 10,
   "parent_issue": 1,
   "prs": [
-    14
+    14,
+    17,
+    18
   ]
 }

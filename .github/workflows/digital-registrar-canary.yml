@@ -1,0 +1,106 @@
+name: Digital Registrar field scorer canary
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/digital-registrar-canary.yml'
+      - 'scripts/digital_registrar_canary.py'
+      - 'tests/test_digital_registrar_canary.py'
+      - 'research/digital-registrar-scorer-requirements.txt'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/digital-registrar-canary.yml'
+      - 'scripts/digital_registrar_canary.py'
+      - 'tests/test_digital_registrar_canary.py'
+      - 'research/digital-registrar-scorer-requirements.txt'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: digital-registrar-canary-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  original-scorer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          submodules: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.13.5'
+      - name: Fetch only the pinned upstream code and lock
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: kblab2024/digitalregistrar
+          ref: 98168be4c23ea84661cdd2838297437033241885
+          path: upstream-digital-registrar
+          persist-credentials: false
+          submodules: false
+          lfs: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /LICENSE
+            /uv.lock
+            /scripts/eval/__init__.py
+            /scripts/eval/_common/__init__.py
+            /scripts/eval/_common/loaders.py
+            /scripts/eval/_common/outcome.py
+            /src/digital_registrar_research/__init__.py
+            /src/digital_registrar_research/benchmarks/__init__.py
+            /src/digital_registrar_research/benchmarks/eval/__init__.py
+            /src/digital_registrar_research/benchmarks/eval/metrics.py
+            /src/digital_registrar_research/benchmarks/eval/nested_metrics.py
+            /src/digital_registrar_research/benchmarks/eval/scope.py
+            /src/digital_registrar_research/benchmarks/eval/scope_organs.py
+            /configs/organ_code.yaml
+            /scripts/_config_loader.py
+            /scripts/eval/cli.py
+            /src/digital_registrar_research/paths.py
+            /src/digital_registrar_research/benchmarks/organs.py
+            /src/digital_registrar_research/benchmarks/eval/multi_primary.py
+            /src/digital_registrar_research/benchmarks/eval/ci.py
+            /scripts/eval/_common/args.py
+            /scripts/eval/_common/paths.py
+            /scripts/eval/_common/reporting.py
+            /scripts/eval/_common/stratify.py
+            /scripts/eval/_common/stats_extra.py
+            /scripts/eval/cascade/__init__.py
+            /scripts/eval/cascade/run_cascade.py
+            /scripts/eval/cascade/biomarkers.py
+            /scripts/eval/cascade/others.py
+            /scripts/eval/cascade/paired_tests.py
+            /scripts/eval/cascade/nested_reductions.py
+            /scripts/eval/cascade/reductions.py
+            /src/digital_registrar_research/benchmarks/eval/stats/__init__.py
+            /src/digital_registrar_research/benchmarks/eval/stats/cascade_diag.py
+            /src/digital_registrar_research/benchmarks/eval/stats/ci.py
+            /src/digital_registrar_research/benchmarks/eval/stats/concordance.py
+            /src/digital_registrar_research/benchmarks/eval/stats/effect_size.py
+            /src/digital_registrar_research/benchmarks/eval/stats/heterogeneity.py
+            /src/digital_registrar_research/benchmarks/eval/stats/multiple_comparisons.py
+            /src/digital_registrar_research/benchmarks/eval/stats/paired.py
+            /src/digital_registrar_research/benchmarks/eval/stats/reliability.py
+            /src/digital_registrar_research/benchmarks/eval/stats/result.py
+            /src/digital_registrar_research/benchmarks/eval/stats/thresholds.py
+      - name: Install only hash-pinned scorer dependencies
+        env:
+          PIP_DISABLE_PIP_VERSION_CHECK: '1'
+        run: |
+          set -euo pipefail
+          python -m venv "$RUNNER_TEMP/dr-scorer"
+          "$RUNNER_TEMP/dr-scorer/bin/python" -m pip install --no-cache-dir --only-binary=:all: --no-deps --require-hashes -r research/digital-registrar-scorer-requirements.txt
+          "$RUNNER_TEMP/dr-scorer/bin/python" -m pip check
+      - name: Run fixed synthetic comparisons against original scorer
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/dr-scorer/bin/python" -I -B scripts/digital_registrar_canary.py upstream-digital-registrar > "$RUNNER_TEMP/dr-scorer-receipt.json"
+          cat "$RUNNER_TEMP/dr-scorer-receipt.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: digital-registrar-synthetic-scorer-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/dr-scorer-receipt.json
+          if-no-files-found: error
+          retention-days: 14

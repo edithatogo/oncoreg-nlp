@@ -5,5 +5,7 @@
   "progress": 0,
   "issue": 3,
   "parent_issue": 2,
-  "prs": []
+  "prs": [
+    17
+  ]
 }

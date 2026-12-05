@@ -3,6 +3,8 @@
 
 #![forbid(unsafe_code)]
 
+pub mod medallion;
+
 use std::collections::{BTreeMap, BTreeSet};
 
 /// Independently adjudicated answerability and canonical value for one case-field cell.
