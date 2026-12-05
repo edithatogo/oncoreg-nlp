@@ -41,6 +41,14 @@ jobs:
           done
           sudo apt-get update
           apt-cache policy poppler-utils tesseract-ocr tesseract-ocr-eng
+      - name: Install observed exact signed Ubuntu package candidates
+        run: |
+          set -euo pipefail
+          sudo apt-get install -y --no-install-recommends \
+            poppler-utils=24.02.0-1ubuntu9.11 \
+            tesseract-ocr=5.3.4-1build5 \
+            tesseract-ocr-eng=1:4.1.0-2
+          dpkg-query -W poppler-utils tesseract-ocr tesseract-ocr-eng
       - name: Qualify fixed fictional document with installed native tools
         run: |
           set -euo pipefail
