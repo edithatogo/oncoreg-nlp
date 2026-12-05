@@ -351,7 +351,9 @@
       "status": "in_progress",
       "issue": 8,
       "parent_issue": 2,
-      "prs": []
+      "prs": [
+        21
+      ]
     },
     {
       "id": "T23",
