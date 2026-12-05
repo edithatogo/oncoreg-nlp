@@ -29,6 +29,18 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: '3.13.5'
+      - name: Inspect native document tool and package availability
+        run: |
+          set -euo pipefail
+          for tool in pdfinfo pdftotext pdftoppm tesseract; do
+            if command -v "$tool" >/dev/null; then
+              printf '%s available\n' "$tool"
+            else
+              printf '%s unavailable\n' "$tool"
+            fi
+          done
+          sudo apt-get update
+          apt-cache policy poppler-utils tesseract-ocr tesseract-ocr-eng
       - name: Qualify fixed fictional document with installed native tools
         run: |
           set -euo pipefail
