@@ -292,7 +292,43 @@ def write_cohort(root):
             (pred_dir / name).write_text(json.dumps(prediction, sort_keys=True), encoding='utf-8')
 
 
-def run_cohort(cli, root):
+
+# The first run has three eligibility errors; two complete fictional
+# runs deliberately agree with the reference. They are not model results.
+MULTIRUN_EXPECTED = {
+    'eligibility': [27, 24, 19, 1, 2, 5],
+    'organ': [19, 18],
+    'size': [15, 14, 13],
+    'funnel': {'A': [9, 9, 0], 'B': [9, 7, 2], 'C': [7, 6, 1]},
+    'stage_cases': [9, 7, 6],
+    'missing_prediction_cases': 1,
+    'others_ledger_rows': 3,
+    'nested_fields_present': ['margins', 'regional_lymph_node'],
+    'unique_cases': 9,
+    'case_runs': [27, 19, 15],
+    'majority_correct_eligibility': 9,
+    'run_count': 3,
+}
+
+
+def check_multirun_results(actual):
+    if json.dumps(actual, sort_keys=True, allow_nan=False) != json.dumps(
+            MULTIRUN_EXPECTED, sort_keys=True, allow_nan=False):
+        raise ValueError('upstream repeated cohort differs from synthetic oracle')
+
+
+def write_repeated_predictions(root):
+    gold = root / 'data/tcga/annotations/gold/1'
+    predictions = root / 'results/predictions/tcga/llm/fictional'
+    # Authored fictional control arms only, never an inference pathway.
+    for run in ('run02', 'run03'):
+        dest = predictions / run / '1'
+        dest.mkdir(parents=True)
+        for source in sorted(gold.glob('*.json')):
+            (dest / source.name).write_bytes(source.read_bytes())
+
+
+def run_cohort(cli, root, repeated=False):
     """Run original cascade CLI and inspect its persisted output, not a mock."""
     import csv
     import pandas as pd
@@ -302,6 +338,10 @@ def run_cohort(cli, root):
     with tempfile.TemporaryDirectory(prefix='dr-fictional-') as directory:
         fixture = Path(directory)
         write_cohort(fixture)
+        run_ids = ['run01']
+        if repeated:
+            write_repeated_predictions(fixture)
+            run_ids += ['run02', 'run03']
         out = fixture / 'evaluation'
         cwd = Path.cwd()
         try:
@@ -310,7 +350,7 @@ def run_cohort(cli, root):
             # outputs here are fictional; no user-controlled input accepted.
             with redirect_stdout(sys.stderr):
                 result = cli.main(['cascade', '--root', str(fixture), '--dataset', 'tcga',
-                                   '--method', 'llm', '--model', 'fictional', '--run-ids', 'run01',
+                                   '--method', 'llm', '--model', 'fictional', '--run-ids', *run_ids,
                                    '--organs', '1', '--annotator', 'gold', '--out', str(out)])
         finally:
             os.chdir(cwd)
@@ -330,7 +370,7 @@ def run_cohort(cli, root):
         b = csv_row('chapter2_organ_classification/overall.csv')
         size = csv_row('chapter3_field_extraction/per_field_overall.csv', 'tumor_size')
         manifest = json.loads((out / 'manifest.json').read_text(encoding='utf-8'))
-        if manifest['git_sha'] != REVISION or manifest['extra']['n_runs'] != 1:
+        if manifest['git_sha'] != REVISION or manifest['extra']['n_runs'] != len(run_ids):
             raise ValueError('unexpected upstream execution identity')
         for chapter in ('chapter4_margins', 'chapter5_lymph_nodes'):
             if not (out / chapter / 'overall.csv').stat().st_size:
@@ -338,7 +378,7 @@ def run_cohort(cli, root):
         atomic = pd.read_parquet(out / 'cascade_atomic.parquet')
         nested = pd.read_parquet(out / 'cascade_nested.parquet')
         stages = [atomic[atomic['cascade_stage'] == stage] for stage in ('A', 'B', 'C')]
-        return {
+        summary = {
             'eligibility': [int(a[key]) for key in ('n_total', 'n_correct', 'tp', 'fp', 'fn', 'tn')],
             'organ': [int(b[key]) for key in ('n_eligible_for_b', 'n_correct')],
             'size': [int(size[key]) for key in ('n_total', 'n_attempted', 'n_correct')],
@@ -349,6 +389,25 @@ def run_cohort(cli, root):
             'others_ledger_rows': manifest['extra']['n_others_ledger_rows'],
             'nested_fields_present': sorted(set(nested['field']) & {'margins', 'regional_lymph_node'}),
         }
+        if repeated:
+            stage_a = stages[0]
+            if (stage_a.duplicated(['case_id', 'run_id']).any()
+                    or not (stage_a.groupby('case_id')['run_id'].nunique() == len(run_ids)).all()
+                    or set(stage_a['run_id']) != set(run_ids)):
+                raise ValueError('incomplete or duplicate eligibility case-runs')
+            # Count a strict majority of *correctness* across fixed binary
+            # eligibility decisions, not a vote over arbitrary field values.
+            majority = stage_a.assign(hit=stage_a['correct'].fillna(False).astype(bool))
+            hits = majority.groupby('case_id')['hit'].sum()
+            for chapter in ('chapter1_eligibility', 'chapter2_organ_classification',
+                            'chapter3_field_extraction', 'chapter4_margins', 'chapter5_lymph_nodes'):
+                if not (out / chapter / 'multirun_consistency.csv').stat().st_size:
+                    raise ValueError('missing repeated-run reduction')
+            summary.update(unique_cases=int(stage_a['case_id'].nunique()),
+                           case_runs=[len(rows[['case_id', 'run_id']].drop_duplicates()) for rows in stages],
+                           majority_correct_eligibility=int((hits > len(run_ids) / 2).sum()),
+                           run_count=len(run_ids))
+        return summary
 
 
 def main():
@@ -388,12 +447,15 @@ def main():
         cohort = run_cohort(cli, root)
         check_cohort_results(cohort)
         check_cohort_results(run_cohort(cli, root))
-        print(json.dumps({'schema_version': 3, 'scope': 'fixed-synthetic-field-structured-and-cohort-scorer',
+        repeated = run_cohort(cli, root, repeated=True)
+        check_multirun_results(repeated)
+        print(json.dumps({'schema_version': 4, 'scope': 'fixed-synthetic-field-structured-and-repeated-cohort-scorer',
                           'consumer_revision': consumer, 'upstream_revision': REVISION,
                           'upstream_tree': TREE, 'source_sha256': digests,
                           'python': sys.version.split()[0], 'dependencies': versions,
                           'run': os.environ['GITHUB_RUN_ID'], 'attempt': os.environ['GITHUB_RUN_ATTEMPT'],
                           'outcomes': actual, 'structured_outcomes': structured, 'cohort': cohort,
+                          'repeated_cohort': repeated,
                           'result': 'pass'}, sort_keys=True, allow_nan=False))
     except (ValueError, OSError, KeyError, ImportError, subprocess.SubprocessError):
         print('Pinned synthetic scorer qualification failed; no clinical result accepted.', file=sys.stderr)

@@ -97,3 +97,33 @@ class CanaryTests(unittest.TestCase):
         actual['eligibility'][0] = True
         with self.assertRaises(ValueError):
             check_cohort_results(actual)
+
+    def test_repeated_fixture_preserves_gold_and_adds_two_complete_runs(self):
+        from scripts.digital_registrar_canary import write_cohort, write_repeated_predictions
+        import json
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            write_cohort(root)
+            write_repeated_predictions(root)
+            gold = root / 'data/tcga/annotations/gold/1'
+            runs = root / 'results/predictions/tcga/llm/fictional'
+            self.assertEqual(len(list((runs / 'run01/1').glob('*.json'))), 8)
+            for run in ('run02', 'run03'):
+                self.assertEqual(len(list((runs / run / '1').glob('*.json'))), 9)
+                for source in gold.glob('*.json'):
+                    self.assertEqual(json.loads(source.read_text()), json.loads(
+                        (runs / run / '1' / source.name).read_text()))
+            self.assertFalse((runs / 'run01/1/fictional-06.json').exists())
+
+    def test_repeated_oracle_detects_case_run_denominator_drift(self):
+        from scripts.digital_registrar_canary import MULTIRUN_EXPECTED, check_multirun_results
+        import copy
+        check_multirun_results(copy.deepcopy(MULTIRUN_EXPECTED))
+        changed = copy.deepcopy(MULTIRUN_EXPECTED)
+        changed['eligibility'][0] = 9
+        with self.assertRaises(ValueError):
+            check_multirun_results(changed)
+        changed = copy.deepcopy(MULTIRUN_EXPECTED)
+        changed['unique_cases'] = 27
+        with self.assertRaises(ValueError):
+            check_multirun_results(changed)
