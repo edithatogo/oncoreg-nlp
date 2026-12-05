@@ -23,3 +23,21 @@ The fixture builder in the unit tests illustrates the schema using deliberately 
 The optional `verify --assets /private/synthetic-role-manifests` mode compares every required digest to the corresponding fixed-name `<role>.json` file, plus `model_manifest.json` for the external-model declaration. It refuses missing or unexpected directory entries, symlinks at the bundle/leaf boundary, nonregular or oversized files (4 MiB per role), changed file metadata during reading and digest mismatches. Use a stable private Linux-runner directory under trusted parent paths. The bundle contains synthetic metadata only; this is not a concurrent-writer sandbox, proof of a file's clinical classification, verification of indirectly referenced assets, or permission to run an experiment. No input content or file identities are printed on error.
 
 `python scripts/experiment_manifest.py verify /outside/source/frozen.json --assets /outside/source/synthetic-role-manifests`
+
+## Fixed synthetic scalar execution (T15/T23/T25)
+
+The native smoke job runs `cargo build --locked --offline --bin synthetic_benchmark`
+then `python3 -m scripts.synthetic_replay --output "$RUNNER_TEMP/oncoreg-synthetic"`.
+The executable accepts no input files and compares two explicitly authored prediction
+sets against six fictional reference cells. It emits aggregate counts only. The
+Python acceptance oracle is independently hand-tallied and requires exact output
+bytes, including both arms and all denominators. Run the executable twice and reject
+any discrepancy, unexpected stderr or changed binary/source/role manifest. The
+fixed roles hash the actual tracked fixture, evaluator, runtime lock and protocol
+files. Unused roles are explicitly not applicable, not placeholders for real data.
+The frozen input identity is distinct from the GitHub run/attempt identity. A
+create-only directory outside Git retains the frozen manifest, synthetic metadata
+role files and success receipt; the existing native job uploads these only after
+successful validation. No clinical dataset, model inference, performance claim,
+external acquisition or publication. This verifies the evaluation transport, not
+Digital Registrar's published metric or the confirmatory study.

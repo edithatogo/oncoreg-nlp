@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "repository": "edithatogo/oncoreg-nlp",
-  "observed_base": "d0a3ad3f0c1940c3ae10ca53d60aa66323696efa",
-  "as_of": "2026-12-04",
+  "observed_base": "34f038921b81b74b849d4a007e641c4335037aed",
+  "as_of": "2026-12-06",
   "native_sub_issue_status": "unsupported_by_current_connector_not_verified",
   "parents": [
     {
@@ -40,7 +40,8 @@
       "url": "https://github.com/edithatogo/oncoreg-nlp/issues/1",
       "prs": [
         14,
-        15
+        15,
+        17
       ]
     },
     {
@@ -53,7 +54,10 @@
         "T15"
       ],
       "url": "https://github.com/edithatogo/oncoreg-nlp/issues/3",
-      "prs": []
+      "prs": [
+        17,
+        18
+      ]
     },
     {
       "issue": 4,
@@ -93,7 +97,8 @@
       ],
       "url": "https://github.com/edithatogo/oncoreg-nlp/issues/6",
       "prs": [
-        15
+        15,
+        17
       ]
     },
     {
@@ -105,7 +110,9 @@
       ],
       "url": "https://github.com/edithatogo/oncoreg-nlp/issues/7",
       "prs": [
-        14
+        14,
+        17,
+        18
       ]
     },
     {
@@ -136,7 +143,9 @@
       ],
       "url": "https://github.com/edithatogo/oncoreg-nlp/issues/10",
       "prs": [
-        14
+        14,
+        17,
+        18
       ]
     },
     {
@@ -147,7 +156,9 @@
       ],
       "url": "https://github.com/edithatogo/oncoreg-nlp/issues/11",
       "prs": [
-        14
+        14,
+        17,
+        19
       ]
     },
     {
@@ -170,7 +181,10 @@
     }
   ],
   "observed_open_prs": [
-    15
+    18,
+    19,
+    20,
+    21
   ],
   "note": "Issues #1 and #2 have explicit linked checklists; native GitHub sub-issue relationships not created. PR references added only when actual PR exists."
 }
