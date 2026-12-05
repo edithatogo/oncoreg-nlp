@@ -24,7 +24,7 @@
 - [ ] **T19** [Broader methods and clinical translation papers](tracks/t19_methods_translation_20261204/index.md) — depends on T11, T12, T13, T14, T16, T18, T22; [#5](https://github.com/edithatogo/oncoreg-nlp/issues/5)
 - [~] **T20** [Rust-first medallion vertical slice](tracks/t20_medallion_core_20261204/index.md) — depends on T01, T02, T04, T15; [#4](https://github.com/edithatogo/oncoreg-nlp/issues/4)
 - [ ] **T21** [Research software release and adoption](tracks/t21_software_release_20261204/index.md) — depends on T03, T10, T20, T17, T24; [#6](https://github.com/edithatogo/oncoreg-nlp/issues/6)
-- [ ] **T22** [International cancer registry data ontology](tracks/t22_registry_ontology_20261204/index.md) — depends on T04, T05, T15; [#8](https://github.com/edithatogo/oncoreg-nlp/issues/8)
+- [~] **T22** [International cancer registry data ontology](tracks/t22_registry_ontology_20261204/index.md) — depends on T04, T05, T15; [#8](https://github.com/edithatogo/oncoreg-nlp/issues/8)
 - [~] **T23** [Cancer extraction benchmark and initial comparative study](tracks/t23_benchmark_comparison_20261204/index.md) — depends on T06, T07, T08, T09, T10, T11, T22, T24, T25, T26, T27; [#7](https://github.com/edithatogo/oncoreg-nlp/issues/7)
 - [ ] **T24** [Neurosymbolic standards and clinical evidence inference](tracks/t24_neurosymbolic_20261204/index.md) — depends on T20, T22, T09, T15, T27; [#9](https://github.com/edithatogo/oncoreg-nlp/issues/9)
 - [~] **T25** [GitHub Actions-native execution and no-cost source admission](tracks/t25_hosted_research_20261204/index.md) — depends on T03, T02, T01, T30; [#10](https://github.com/edithatogo/oncoreg-nlp/issues/10)
