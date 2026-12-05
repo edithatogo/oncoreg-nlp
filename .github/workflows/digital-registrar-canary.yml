@@ -22,7 +22,7 @@ concurrency:
 jobs:
   original-scorer:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -55,6 +55,36 @@ jobs:
             /src/digital_registrar_research/benchmarks/eval/nested_metrics.py
             /src/digital_registrar_research/benchmarks/eval/scope.py
             /src/digital_registrar_research/benchmarks/eval/scope_organs.py
+            /configs/organ_code.yaml
+            /scripts/_config_loader.py
+            /scripts/eval/cli.py
+            /src/digital_registrar_research/paths.py
+            /src/digital_registrar_research/benchmarks/organs.py
+            /src/digital_registrar_research/benchmarks/eval/multi_primary.py
+            /src/digital_registrar_research/benchmarks/eval/ci.py
+            /scripts/eval/_common/args.py
+            /scripts/eval/_common/paths.py
+            /scripts/eval/_common/reporting.py
+            /scripts/eval/_common/stratify.py
+            /scripts/eval/_common/stats_extra.py
+            /scripts/eval/cascade/__init__.py
+            /scripts/eval/cascade/run_cascade.py
+            /scripts/eval/cascade/biomarkers.py
+            /scripts/eval/cascade/others.py
+            /scripts/eval/cascade/paired_tests.py
+            /scripts/eval/cascade/nested_reductions.py
+            /scripts/eval/cascade/reductions.py
+            /src/digital_registrar_research/benchmarks/eval/stats/__init__.py
+            /src/digital_registrar_research/benchmarks/eval/stats/cascade_diag.py
+            /src/digital_registrar_research/benchmarks/eval/stats/ci.py
+            /src/digital_registrar_research/benchmarks/eval/stats/concordance.py
+            /src/digital_registrar_research/benchmarks/eval/stats/effect_size.py
+            /src/digital_registrar_research/benchmarks/eval/stats/heterogeneity.py
+            /src/digital_registrar_research/benchmarks/eval/stats/multiple_comparisons.py
+            /src/digital_registrar_research/benchmarks/eval/stats/paired.py
+            /src/digital_registrar_research/benchmarks/eval/stats/reliability.py
+            /src/digital_registrar_research/benchmarks/eval/stats/result.py
+            /src/digital_registrar_research/benchmarks/eval/stats/thresholds.py
       - name: Install only hash-pinned scorer dependencies
         env:
           PIP_DISABLE_PIP_VERSION_CHECK: '1'

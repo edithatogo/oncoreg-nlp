@@ -69,3 +69,31 @@ class CanaryTests(unittest.TestCase):
         actual['cascade-both-others'] = (1, 1, 0)
         with self.assertRaises(ValueError):
             check_structured_results(actual)
+
+    def test_cohort_fixture_keeps_gold_and_missing_predictions_distinct(self):
+        from scripts.digital_registrar_canary import write_cohort
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            write_cohort(root)
+            gold = root / 'data/tcga/annotations/gold/1'
+            pred = root / 'results/predictions/tcga/llm/fictional/run01/1'
+            self.assertEqual(len(list(gold.glob('*.json'))), 9)
+            self.assertEqual(len(list(pred.glob('*.json'))), 8)
+            self.assertTrue((gold / 'fictional-06.json').is_file())
+            self.assertFalse((pred / 'fictional-06.json').exists())
+            import json
+            self.assertNotIn('tumor_size', json.loads(
+                (pred / 'fictional-03.json').read_text())['cancer_data'])
+
+    def test_cohort_oracle_rejects_denominator_drift(self):
+        from scripts.digital_registrar_canary import COHORT_EXPECTED, check_cohort_results
+        import copy
+        check_cohort_results(copy.deepcopy(COHORT_EXPECTED))
+        actual = copy.deepcopy(COHORT_EXPECTED)
+        actual['size'][0] = 2
+        with self.assertRaises(ValueError):
+            check_cohort_results(actual)
+        actual = copy.deepcopy(COHORT_EXPECTED)
+        actual['eligibility'][0] = True
+        with self.assertRaises(ValueError):
+            check_cohort_results(actual)
