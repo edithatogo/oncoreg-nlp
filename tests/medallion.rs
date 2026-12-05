@@ -42,7 +42,10 @@ fn explicit_negative_unknown_missing_and_invalid_are_distinct() {
 #[test]
 fn synthetic_cross_language_pipeline() {
     let status = std::process::Command::new("python3")
-        .arg(concat!(env!("CARGO_MANIFEST_DIR"), "/scripts/synthetic_medallion.py"))
+        .arg(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/scripts/synthetic_medallion.py"
+        ))
         .arg(env!("CARGO_BIN_EXE_synoptic"))
         .status()
         .expect("Python 3 required for synthetic orchestration");
