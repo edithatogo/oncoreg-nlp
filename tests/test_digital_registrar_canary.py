@@ -4,7 +4,9 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from scripts.digital_registrar_canary import EXPECTED, check_results, verify_blobs
+from scripts.digital_registrar_canary import (
+    EXPECTED, STRUCTURED_EXPECTED, check_results, check_structured_results, verify_blobs,
+)
 
 
 class CanaryTests(unittest.TestCase):
@@ -50,3 +52,20 @@ class CanaryTests(unittest.TestCase):
         del actual['explicit-null']
         with self.assertRaises(ValueError):
             check_results(actual)
+
+    def test_structured_oracle_detects_gate_or_group_mismatch(self):
+        check_structured_results(dict(STRUCTURED_EXPECTED))
+        actual = dict(STRUCTURED_EXPECTED)
+        actual['cascade-wrong-organ'] = (True, False, True)
+        with self.assertRaises(ValueError):
+            check_structured_results(actual)
+        actual = dict(STRUCTURED_EXPECTED)
+        del actual['nodes-wrong-side']
+        with self.assertRaises(ValueError):
+            check_structured_results(actual)
+
+    def test_structured_oracle_requires_exact_types(self):
+        actual = dict(STRUCTURED_EXPECTED)
+        actual['cascade-both-others'] = (1, 1, 0)
+        with self.assertRaises(ValueError):
+            check_structured_results(actual)

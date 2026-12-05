@@ -52,6 +52,7 @@ jobs:
             /src/digital_registrar_research/benchmarks/__init__.py
             /src/digital_registrar_research/benchmarks/eval/__init__.py
             /src/digital_registrar_research/benchmarks/eval/metrics.py
+            /src/digital_registrar_research/benchmarks/eval/nested_metrics.py
             /src/digital_registrar_research/benchmarks/eval/scope.py
             /src/digital_registrar_research/benchmarks/eval/scope_organs.py
       - name: Install only hash-pinned scorer dependencies

@@ -1,4 +1,4 @@
-"""Exercise the original, pinned Digital Registrar field scorer on fictional values only."""
+"""Exercise the original, pinned Digital Registrar field and structured scorers on fictional values only."""
 
 import argparse
 import hashlib
@@ -23,6 +23,7 @@ BLOBS = {
     'src/digital_registrar_research/benchmarks/__init__.py': 'b911adac0586caa3c148e8405d71e8ba3a954bec',
     'src/digital_registrar_research/benchmarks/eval/__init__.py': '1fc2561f354aa6cd2d4bb4891e7bcf92f38ba209',
     'src/digital_registrar_research/benchmarks/eval/metrics.py': 'e0183421a6b6adc50f64f7a20b756c557731f381',
+    'src/digital_registrar_research/benchmarks/eval/nested_metrics.py': 'dcb97b3ebd857ad455b15ef7e1f47602a550cdac',
     'src/digital_registrar_research/benchmarks/eval/scope.py': '7b6f558c1f9b1a4d3598b843a6b41ce2eaae77d1',
     'src/digital_registrar_research/benchmarks/eval/scope_organs.py': '5a127f3c3d152b2de1716e63eab0c5442e5df518',
 }
@@ -40,6 +41,34 @@ EXPECTED = {
     'list-subset': ('wrong', True, True),
     'null-list-gold': ('ineligible', False, True),
     'organ-specific-scalar': ('correct', True, True),
+}
+
+
+# Independent expectations for gate decisions and selected integer/boolean
+# metrics. No patient records or upstream-generated dummy corpus is used.
+STRUCTURED_EXPECTED = {
+    'cascade-wrong-eligibility': (False, None, False),
+    'cascade-missing-eligibility': (None, None, False),
+    'cascade-negative-agreement': (True, None, False),
+    'cascade-wrong-organ': (True, False, False),
+    'cascade-missing-organ': (True, None, False),
+    'cascade-both-others': (True, True, False),
+    'cascade-eligible': (True, True, True),
+    'cascade-eligible-size': (True,),
+    # TP, FP, FN, examined tolerance, involved tolerance, any-positive
+    # correctness, matched-group examined and involved correctness counts.
+    'nodes-split-merge': (1, 0, 0, 1, 1, 1, 1, 1),
+    'nodes-wrong-side': (0, 1, 1, 1, 1, 1, 0, 0),
+    'nodes-count-boundary': (1, 0, 0, 1, 1, 1, 1, 1),
+    'nodes-count-outside': (1, 0, 0, 0, 0, 1, 0, 0),
+    'nodes-empty-prediction': (0, 0, 1, 0, 0, 0, 0, 0),
+    # TP, FP, FN, matched status/distance/category correctness counts,
+    # any-involved correctness, closest-distance tolerance (or None).
+    'margins-order-and-tolerance': (2, 0, 0, 2, 2, 2, 1, 1),
+    'margins-wrong-status': (1, 0, 0, 0, 0, 1, 0, None),
+    'margins-missing-group': (1, 0, 1, 1, 0, 1, 0, 0),
+    'margins-extra-group': (1, 1, 0, 1, 1, 1, 0, 1),
+    'margins-different-category': (1, 0, 0, 1, 1, 0, 1, 1),
 }
 
 
@@ -105,6 +134,78 @@ def run_cases(module):
     ])
 
 
+def check_structured_results(actual):
+    # JSON preserves the distinction between booleans and integer counts.
+    if json.dumps(actual, sort_keys=True, allow_nan=False) != json.dumps(
+            STRUCTURED_EXPECTED, sort_keys=True, allow_nan=False):
+        raise ValueError('upstream structured scorer differs from synthetic oracle')
+
+
+def run_structured_cases(metrics, nested):
+    """Invoke upstream case-level gating and both nested scorers directly."""
+    actual = {}
+
+    def gate(name, gold, pred):
+        result = metrics.score_case(gold, pred)
+        actual[name] = (result['stage_a']['correct'],
+                        result.get('stage_b', {}).get('correct'),
+                        result['stage_c_eligible'])
+        if name == 'cascade-eligible':
+            actual['cascade-eligible-size'] = (result['tumor_size'],)
+
+    gold = {'cancer_excision_report': True, 'cancer_category': 'breast',
+            'cancer_data': {'tumor_size': 12}}
+    gate('cascade-wrong-eligibility', gold, {'cancer_excision_report': False})
+    gate('cascade-missing-eligibility', gold, {})
+    gate('cascade-negative-agreement', {'cancer_excision_report': False},
+         {'cancer_excision_report': False})
+    gate('cascade-wrong-organ', gold,
+         {'cancer_excision_report': True, 'cancer_category': 'lung'})
+    gate('cascade-missing-organ', gold, {'cancer_excision_report': True})
+    others = {'cancer_excision_report': True, 'cancer_category': 'others'}
+    gate('cascade-both-others', others, others)
+    gate('cascade-eligible', gold, {**gold, 'cancer_data': {'tumor_size': 14}})
+
+    def node(side, examined, involved, station):
+        return {'lymph_node_side': side, 'lymph_node_category': 'sentinel',
+                'station_name': station, 'examined': examined, 'involved': involved}
+
+    reference_nodes = [node('left', 2, 1, 'a'), node('left', 3, 1, 'b')]
+    node_keys = ('ln_station_tp', 'ln_station_fp', 'ln_station_fn',
+                 'ln_examined_total_correct_tol', 'ln_involved_total_correct_tol',
+                 'ln_any_positive_correct', 'ln_station_examined_correct',
+                 'ln_station_involved_correct')
+    for name, prediction in (
+            ('nodes-split-merge', [node('left', 5, 2, 'c')]),
+            ('nodes-wrong-side', [node('right', 5, 2, 'c')]),
+            ('nodes-count-boundary', [node('left', 6, 3, 'c')]),
+            ('nodes-count-outside', [node('left', 7, 4, 'c')]),
+            ('nodes-empty-prediction', [])):
+        result = nested.score_lymph_nodes({'regional_lymph_node': reference_nodes},
+                                          {'regional_lymph_node': prediction})
+        actual[name] = tuple(result[key] for key in node_keys)
+
+    def margin(category, involved, distance):
+        return {'margin_category': category, 'margin_involved': involved,
+                'distance': distance}
+
+    proximal = margin('proximal', False, 4)
+    distal = margin('distal', True, None)
+    margin_keys = ('margin_tp', 'margin_fp', 'margin_fn', 'margin_status_correct',
+                   'margin_distance_correct', 'margin_category_correct',
+                   'margin_any_involved_correct', 'margin_closest_distance_correct_tol')
+    for name, reference, prediction in (
+            ('margins-order-and-tolerance', [proximal, distal],
+             [distal, margin('proximal', False, 6)]),
+            ('margins-wrong-status', [proximal], [margin('proximal', True, None)]),
+            ('margins-missing-group', [proximal, distal], [margin('proximal', False, 7)]),
+            ('margins-extra-group', [proximal], [proximal, distal]),
+            ('margins-different-category', [proximal], [margin('distal', False, 4)])):
+        result = nested.score_margins({'margins': reference}, {'margins': prediction})
+        actual[name] = tuple(result[key] for key in margin_keys)
+    return actual
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('upstream', type=Path)
@@ -124,15 +225,25 @@ def main():
         from scripts.eval._common import outcome
         if Path(outcome.__file__).resolve() != root / 'scripts/eval/_common/outcome.py':
             raise ValueError('unexpected scorer module')
+        from digital_registrar_research.benchmarks.eval import metrics, nested_metrics
+        for module, path in (
+                (metrics, 'src/digital_registrar_research/benchmarks/eval/metrics.py'),
+                (nested_metrics, 'src/digital_registrar_research/benchmarks/eval/nested_metrics.py')):
+            if Path(module.__file__).resolve() != root / path:
+                raise ValueError('unexpected structured scorer module')
         actual = run_cases(outcome)
         check_results(actual)
         check_results(run_cases(outcome))
-        print(json.dumps({'schema_version': 1, 'scope': 'fixed-synthetic-field-scorer',
+        structured = run_structured_cases(metrics, nested_metrics)
+        check_structured_results(structured)
+        check_structured_results(run_structured_cases(metrics, nested_metrics))
+        print(json.dumps({'schema_version': 2, 'scope': 'fixed-synthetic-field-and-structured-scorer',
                           'consumer_revision': consumer, 'upstream_revision': REVISION,
                           'upstream_tree': TREE, 'source_sha256': digests,
                           'python': sys.version.split()[0], 'dependencies': versions,
                           'run': os.environ['GITHUB_RUN_ID'], 'attempt': os.environ['GITHUB_RUN_ATTEMPT'],
-                          'outcomes': actual, 'result': 'pass'}, sort_keys=True))
+                          'outcomes': actual, 'structured_outcomes': structured,
+                          'result': 'pass'}, sort_keys=True, allow_nan=False))
     except (ValueError, OSError, KeyError, ImportError, subprocess.SubprocessError):
         print('Pinned synthetic scorer qualification failed; no clinical result accepted.', file=sys.stderr)
         return 1
