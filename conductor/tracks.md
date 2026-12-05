@@ -27,7 +27,7 @@
 - [ ] **T22** [International cancer registry data ontology](tracks/t22_registry_ontology_20261204/index.md) — depends on T04, T05, T15; [#8](https://github.com/edithatogo/oncoreg-nlp/issues/8)
 - [~] **T23** [Cancer extraction benchmark and initial comparative study](tracks/t23_benchmark_comparison_20261204/index.md) — depends on T06, T07, T08, T09, T10, T11, T22, T24, T25, T26, T27; [#7](https://github.com/edithatogo/oncoreg-nlp/issues/7)
 - [ ] **T24** [Neurosymbolic standards and clinical evidence inference](tracks/t24_neurosymbolic_20261204/index.md) — depends on T20, T22, T09, T15, T27; [#9](https://github.com/edithatogo/oncoreg-nlp/issues/9)
-- [ ] **T25** [GitHub Actions-native execution and no-cost source admission](tracks/t25_hosted_research_20261204/index.md) — depends on T03, T02, T01, T30; [#10](https://github.com/edithatogo/oncoreg-nlp/issues/10)
+- [~] **T25** [GitHub Actions-native execution and no-cost source admission](tracks/t25_hosted_research_20261204/index.md) — depends on T03, T02, T01, T30; [#10](https://github.com/edithatogo/oncoreg-nlp/issues/10)
 - [~] **T26** [Digital Registrar independent replication and error taxonomy](tracks/t26_digital_registrar_replication_20261204/index.md) — depends on T05, T15, T25; [#11](https://github.com/edithatogo/oncoreg-nlp/issues/11)
 - [ ] **T27** [Embeddings, graph retrieval, entity linking, NLI and statistical learning](tracks/t27_semantic_retrieval_nlp_20261204/index.md) — depends on T20, T22, T09, T15; [#9](https://github.com/edithatogo/oncoreg-nlp/issues/9)
 - [ ] **T28** [Multilingual clinical extraction and semantic alignment](tracks/t28_multilingual_alignment_20261204/index.md) — depends on T22, T27, T25; [#12](https://github.com/edithatogo/oncoreg-nlp/issues/12)

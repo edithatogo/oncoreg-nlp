@@ -26,7 +26,8 @@
       "issue": 1,
       "parent_issue": null,
       "prs": [
-        14
+        14,
+        17
       ]
     },
     {
@@ -57,7 +58,8 @@
       "parent_issue": null,
       "prs": [
         14,
-        15
+        15,
+        17
       ]
     },
     {
@@ -86,7 +88,9 @@
       "status": "in_progress",
       "issue": 3,
       "parent_issue": 2,
-      "prs": []
+      "prs": [
+        17
+      ]
     },
     {
       "id": "T06",
@@ -236,7 +240,10 @@
       "status": "in_progress",
       "issue": 3,
       "parent_issue": 2,
-      "prs": []
+      "prs": [
+        17,
+        18
+      ]
     },
     {
       "id": "T16",
@@ -266,7 +273,8 @@
       "issue": 6,
       "parent_issue": 1,
       "prs": [
-        15
+        15,
+        17
       ]
     },
     {
@@ -375,7 +383,9 @@
       "issue": 7,
       "parent_issue": 2,
       "prs": [
-        14
+        14,
+        17,
+        18
       ]
     },
     {
@@ -406,11 +416,13 @@
         "T01",
         "T30"
       ],
-      "status": "planned",
+      "status": "in_progress",
       "issue": 10,
       "parent_issue": 1,
       "prs": [
-        14
+        14,
+        17,
+        18
       ]
     },
     {
@@ -492,7 +504,9 @@
       "issue": 10,
       "parent_issue": 1,
       "prs": [
-        14
+        14,
+        17,
+        18
       ]
     }
   ]
