@@ -9,7 +9,7 @@
 - [ ] **T04** [Australasian registry contracts and protocol freeze](tracks/t04_registry_spec_20261204/index.md) — depends on T01; [#3](https://github.com/edithatogo/oncoreg-nlp/issues/3)
 - [~] **T05** [Data acquisition, rights and leakage](tracks/t05_sources_20261204/index.md) — depends on T02, T04, T25; [#3](https://github.com/edithatogo/oncoreg-nlp/issues/3)
 - [ ] **T06** [Synthetic counterfactuals and annotation standard](tracks/t06_synthetic_reference_20261204/index.md) — depends on T04, T05, T15; [#3](https://github.com/edithatogo/oncoreg-nlp/issues/3)
-- [ ] **T07** [Native PDF and classical OCR baselines](tracks/t07_native_ocr_20261204/index.md) — depends on T05, T06, T15, T20; [#4](https://github.com/edithatogo/oncoreg-nlp/issues/4)
+- [~] **T07** [Native PDF and classical OCR baselines](tracks/t07_native_ocr_20261204/index.md) — depends on T05, T06, T15, T20; [#4](https://github.com/edithatogo/oncoreg-nlp/issues/4)
 - [ ] **T08** [Granite Docling and document VLM qualification](tracks/t08_doc_vlm_20261204/index.md) — depends on T07, T15; [#4](https://github.com/edithatogo/oncoreg-nlp/issues/4)
 - [ ] **T09** [Pathology evidence extraction and text baselines](tracks/t09_clinical_extraction_20261204/index.md) — depends on T04, T07, T08, T20; [#4](https://github.com/edithatogo/oncoreg-nlp/issues/4)
 - [ ] **T10** [Versioned registry mapping and pathology pilot](tracks/t10_registry_mapping_20261204/index.md) — depends on T06, T09, T15, T20, T22; [#4](https://github.com/edithatogo/oncoreg-nlp/issues/4)
