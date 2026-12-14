@@ -3,6 +3,8 @@
 pub const MAX_DOCUMENT_BYTES: usize = 65_536;
 pub const PROFILE: &str = "fictional-synoptic/v1";
 pub const RULE: &str = "fictional-synoptic/v1/behaviour-candidate";
+pub const SCOPED_RULE: &str = "fictional-synoptic/v2/scoped-behaviour-candidate";
+pub const MAX_SCOPED_OBSERVATIONS: usize = 256;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Field {
@@ -93,6 +95,241 @@ pub enum InputError {
     TooLarge,
     InvalidMarker,
     InvalidControl,
+}
+
+/// One exact fictional source context, assigned by the trusted caller, never by a model.
+/// The caller must verify `source_sha256` against the original bytes before binding it.
+/// This module checks equality, not SHA-256 authenticity or source admission.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Scope<'a> {
+    pub subject_id: &'a str,
+    pub specimen_id: &'a str,
+    pub document_id: &'a str,
+    pub document_revision: &'a str,
+    pub profile_edition: &'a str,
+    /// Exact caller-supplied UTC Unix second; None remains unknown, never a default date.
+    pub observed_at: Option<i64>,
+    pub source_sha256: &'a str,
+}
+
+/// A proposed observation bound to its original bytes and trusted source context.
+/// Supplying this struct does not establish that the observation or scope is correct.
+pub struct ScopedObservation<'a> {
+    pub scope: Scope<'a>,
+    pub source_text: &'a str,
+    pub observation: &'a Observation,
+}
+
+/// Value-free reasons: safe to record without source text or subject identifiers.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum RejectionCode {
+    InvalidScope,
+    IncompleteScope,
+    UnsupportedEdition,
+    SubjectMismatch,
+    SpecimenMismatch,
+    DocumentMismatch,
+    DocumentRevisionMismatch,
+    EditionMismatch,
+    TimeMismatch,
+    SourceDigestMismatch,
+    SourceBytesMismatch,
+    MissingEvidence,
+    TooManyObservations,
+    InvalidSource,
+    InvalidEvidence,
+    ConflictingField,
+    InvalidField,
+    MissingPrerequisite,
+}
+
+impl RejectionCode {
+    pub fn id(self) -> &'static str {
+        match self {
+            Self::InvalidScope => "invalid_scope",
+            Self::IncompleteScope => "incomplete_scope",
+            Self::UnsupportedEdition => "unsupported_edition",
+            Self::SubjectMismatch => "subject_mismatch",
+            Self::SpecimenMismatch => "specimen_mismatch",
+            Self::DocumentMismatch => "document_mismatch",
+            Self::DocumentRevisionMismatch => "document_revision_mismatch",
+            Self::EditionMismatch => "edition_mismatch",
+            Self::TimeMismatch => "time_mismatch",
+            Self::SourceDigestMismatch => "source_digest_mismatch",
+            Self::SourceBytesMismatch => "source_bytes_mismatch",
+            Self::MissingEvidence => "missing_evidence",
+            Self::TooManyObservations => "too_many_observations",
+            Self::InvalidSource => "invalid_source",
+            Self::InvalidEvidence => "invalid_evidence",
+            Self::ConflictingField => "conflicting_field",
+            Self::InvalidField => "invalid_field",
+            Self::MissingPrerequisite => "missing_prerequisite",
+        }
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Rejection {
+    pub code: RejectionCode,
+    pub field: Option<Field>,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Validation {
+    /// Fictional candidate/not_candidate/abstain, never a staging or notification decision.
+    pub disposition: &'static str,
+    pub reasons: Vec<Rejection>,
+    /// Observation indices whose complete source replay and scope checks succeeded.
+    pub checked_evidence: Vec<usize>,
+}
+
+impl Validation {
+    fn rejected(code: RejectionCode) -> Self {
+        Self {
+            disposition: "abstain",
+            reasons: vec![Rejection { code, field: None }],
+            checked_evidence: Vec::new(),
+        }
+    }
+}
+
+fn scope_error(scope: Scope<'_>) -> Option<RejectionCode> {
+    let tokens = [
+        scope.subject_id,
+        scope.specimen_id,
+        scope.document_id,
+        scope.document_revision,
+        scope.profile_edition,
+        scope.source_sha256,
+    ];
+    if tokens.iter().any(|token| {
+        token.len() > 128
+            || !token
+                .bytes()
+                .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'-' | b'_' | b'.' | b'/' | b':'))
+    }) {
+        return Some(RejectionCode::InvalidScope);
+    }
+    if tokens.iter().any(|token| token.is_empty()) || scope.observed_at.is_none() {
+        return Some(RejectionCode::IncompleteScope);
+    }
+    if scope.source_sha256.len() != 64
+        || !scope
+            .source_sha256
+            .bytes()
+            .all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))
+    {
+        return Some(RejectionCode::InvalidScope);
+    }
+    None
+}
+
+/// Validate a candidate for one exact source grain; cross-document aggregation is unsupported.
+/// Replays the existing explicit-label parser and requires all its observations, in source
+/// order. This prevents dropping a contradiction, substituting a value, or forging a span.
+/// Site and Behaviour are prerequisites of this fictional rule only. Other absent/unknown
+/// fields remain explicit; any reported conflict or invalid field prevents promotion.
+pub fn validate_candidate(target: Scope<'_>, evidence: &[ScopedObservation<'_>]) -> Validation {
+    if let Some(code) = scope_error(target) {
+        return Validation::rejected(code);
+    }
+    if target.profile_edition != PROFILE {
+        return Validation::rejected(RejectionCode::UnsupportedEdition);
+    }
+    let Some(first) = evidence.first() else {
+        return Validation::rejected(RejectionCode::MissingEvidence);
+    };
+    if evidence.len() > MAX_SCOPED_OBSERVATIONS {
+        return Validation::rejected(RejectionCode::TooManyObservations);
+    }
+    if first.source_text.len() > MAX_DOCUMENT_BYTES {
+        return Validation::rejected(RejectionCode::InvalidSource);
+    }
+    for item in evidence {
+        if item.source_text.len() > MAX_DOCUMENT_BYTES {
+            return Validation::rejected(RejectionCode::InvalidSource);
+        }
+        if let Some(code) = scope_error(item.scope) {
+            return Validation::rejected(code);
+        }
+        let differences = [
+            (
+                item.scope.subject_id != target.subject_id,
+                RejectionCode::SubjectMismatch,
+            ),
+            (
+                item.scope.specimen_id != target.specimen_id,
+                RejectionCode::SpecimenMismatch,
+            ),
+            (
+                item.scope.document_id != target.document_id,
+                RejectionCode::DocumentMismatch,
+            ),
+            (
+                item.scope.document_revision != target.document_revision,
+                RejectionCode::DocumentRevisionMismatch,
+            ),
+            (
+                item.scope.profile_edition != target.profile_edition,
+                RejectionCode::EditionMismatch,
+            ),
+            (
+                item.scope.observed_at != target.observed_at,
+                RejectionCode::TimeMismatch,
+            ),
+            (
+                item.scope.source_sha256 != target.source_sha256,
+                RejectionCode::SourceDigestMismatch,
+            ),
+        ];
+        if let Some((_, code)) = differences.into_iter().find(|(different, _)| *different) {
+            return Validation::rejected(code);
+        }
+        if item.source_text != first.source_text {
+            return Validation::rejected(RejectionCode::SourceBytesMismatch);
+        }
+    }
+    let Ok(replayed) = extract(first.source_text) else {
+        return Validation::rejected(RejectionCode::InvalidSource);
+    };
+    if replayed.observations.len() != evidence.len()
+        || replayed
+            .observations
+            .iter()
+            .zip(evidence)
+            .any(|(expected, item)| expected != item.observation)
+    {
+        return Validation::rejected(RejectionCode::InvalidEvidence);
+    }
+    let reasons: Vec<_> = replayed
+        .fields
+        .iter()
+        .filter_map(|field| {
+            let code = match field.state {
+                State::Conflict => RejectionCode::ConflictingField,
+                State::Invalid => RejectionCode::InvalidField,
+                State::Missing | State::Unknown | State::NotApplicable
+                    if matches!(field.field, Field::Site | Field::Behaviour) =>
+                {
+                    RejectionCode::MissingPrerequisite
+                }
+                _ => return None,
+            };
+            Some(Rejection {
+                code,
+                field: Some(field.field),
+            })
+        })
+        .collect();
+    Validation {
+        disposition: if reasons.is_empty() {
+            replayed.disposition
+        } else {
+            "abstain"
+        },
+        reasons,
+        checked_evidence: (0..evidence.len()).collect(),
+    }
 }
 
 fn decode(field: Field, value: &str) -> State {

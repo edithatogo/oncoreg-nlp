@@ -13,6 +13,7 @@ FIXTURE = ('fictional-synoptic/v1\r\nComment: café\r\nSite: breast\r\nLateralit
            'Laterality: right\r\nBehaviour: invasive\r\nSize mm: unknown\r\n').encode('utf-8')
 FIXTURE_SHA256 = '8dc60218faf5c4557df6bf72800592c11905cf796b0bfa08ec1c01357a4cfe8f'
 PROFILE = 'fictional-synoptic/v1'
+SCOPED_RULE = 'fictional-synoptic/v2/scoped-behaviour-candidate'
 
 
 def verified_bytes(path):
@@ -89,6 +90,24 @@ def run_pipeline(binary, root):
               'rule': PROFILE + '/behaviour-candidate', 'disposition': 'candidate'}
     if canonical(report) != canonical(oracle):
         raise ValueError('synthetic medallion result differs from oracle')
+    # The trusted caller binds identity only after exact-byte/hash admission above.
+    # Rust checks binding equality and parser replay, not SHA-256 or admission.
+    scope = {'subject_id': 'fictional-subject-1', 'specimen_id': 'fictional-specimen-1',
+             'document_id': 'fictional-document-1', 'document_revision': '1',
+             'profile_edition': PROFILE, 'observed_at': 0, 'source_sha256': FIXTURE_SHA256}
+    scoped_output = subprocess.run(
+        [str(binary), '--scoped-v2', *(str(scope[key]) for key in
+         ('subject_id', 'specimen_id', 'document_id', 'document_revision',
+          'profile_edition', 'observed_at', 'source_sha256'))],
+        input=raw, capture_output=True, check=True, timeout=10).stdout
+    scoped_report = json.loads(scoped_output)
+    scoped_oracle = {'schema_version': 2, 'profile': PROFILE, 'scope': scope,
+                     'scope_binding': 'caller_supplied', 'observations': observed, 'fields': fields,
+                     'rule': SCOPED_RULE, 'disposition': 'abstain',
+                     'reasons': [{'code': 'conflicting_field', 'field': 'laterality'}],
+                     'checked_evidence': [0, 1, 2, 3, 4]}
+    if canonical(scoped_report) != canonical(scoped_oracle):
+        raise ValueError('scoped synthetic result differs from oracle')
     source = {'schema_version': 1, 'sha256': FIXTURE_SHA256, 'bytes': len(raw),
               'source': 'authored-fictional-fixture', 'scope': 'synthetic', 'format': 'text/plain'}
     silver = {'schema_version': 1, 'source_sha256': FIXTURE_SHA256,
@@ -97,8 +116,14 @@ def run_pipeline(binary, root):
             'silver_sha256': hashlib.sha256((canonical(silver) + '\n').encode()).hexdigest(),
             'fields': fields, 'rule': oracle['rule'], 'disposition': oracle['disposition'],
             'rule_evidence': [3], 'scope': 'fictional_candidate_not_registry_notification'}
+    scoped_gold = {'schema_version': 2, 'source_sha256': FIXTURE_SHA256, 'profile': PROFILE,
+                   'silver_sha256': gold['silver_sha256'], 'scope': scope,
+                   'fields': fields, 'rule': SCOPED_RULE, 'disposition': 'abstain',
+                   'reasons': scoped_oracle['reasons'], 'checked_evidence': [0, 1, 2, 3, 4],
+                   'purpose': 'fictional_candidate_not_registry_notification'}
     digests = {}
-    for name, obj in [('bronze.jsonl', source), ('silver.jsonl', silver), ('gold.jsonl', gold)]:
+    for name, obj in [('bronze.jsonl', source), ('silver.jsonl', silver), ('gold.jsonl', gold),
+                      ('gold-scoped-v2.jsonl', scoped_gold)]:
         content = (canonical(obj) + '\n').encode()
         with (root / name).open('xb') as stream:
             stream.write(content)
@@ -117,7 +142,7 @@ def main():
             second = run_pipeline(binary, root / 'second')
             if first != second:
                 raise ValueError('non-deterministic replay')
-        print('synthetic medallion: byte identity, evidence, projection and replay verified')
+        print('synthetic medallion: byte identity, evidence, scoped refusal and replay verified')
         return 0
     except (ValueError, OSError, subprocess.SubprocessError):
         print('synthetic medallion qualification failed', file=sys.stderr)
