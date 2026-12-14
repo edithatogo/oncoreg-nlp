@@ -406,10 +406,12 @@
         "T15",
         "T27"
       ],
-      "status": "planned",
+      "status": "in_progress",
       "issue": 9,
       "parent_issue": 2,
-      "prs": []
+      "prs": [
+        25
+      ]
     },
     {
       "id": "T25",

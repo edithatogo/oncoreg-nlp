@@ -19,7 +19,11 @@ jobs:
           persist-credentials: false
           submodules: false
       - uses: sigstore/cosign-installer@756fe2d284c7292c4e9b62c8a28f1e5629c59532
-      - uses: asamarts/alint@5054852d00d47affc9ea71440240147d9999f4d3
+      # Upstream moved to zeropier; the pinned action uses its bundled installer
+      # and verifies the original release signer. Keep the lint binary unchanged.
+      - uses: zeropier/alint@1fad28781688a54ab2c158e8fe31577298437383
+        with:
+          version: v0.22.1
         env:
           ALINT_REQUIRE_VERIFY: '1'
   repohealth:
