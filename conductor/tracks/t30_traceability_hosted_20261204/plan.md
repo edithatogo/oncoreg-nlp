@@ -12,3 +12,26 @@ Status: proposed. [Issue #10](https://github.com/edithatogo/oncoreg-nlp/issues/1
 
 ## Phase checkpoint
 - [ ] T30.V Verify focused and milestone checks, retain exact-head receipts and limitations, reconcile metadata, issue and PR; never mark skipped work complete.
+
+## Coverage traceability checkpoint — 17 December 2026
+
+T30.03 records actual [PR #26](https://github.com/edithatogo/oncoreg-nlp/pull/26),
+owned by T03.04 under issue #1 with the T17 dependency under issue #6 and this
+reconciliation under issue #10 (parent #1). Current main remains
+`c481de8e6b400d9723c0bb1e48b98c8e4134e3e5`; PR #26 is open and draft at tests-only
+head `3d04a2c137061c06c5b1bb97339b768c302d4e3e`, tree
+`aa5deb74f8f04685e203f78b1f311f8961f21c9d`.
+
+[Source checks run 49919951841](https://github.com/edithatogo/oncoreg-nlp/actions/runs/49919951841)
+and [job 153855584060](https://github.com/edithatogo/oncoreg-nlp/actions/runs/49919951841/job/153855584060)
+tested merge `cb880880e7b5219d0e4b90e86208a806fe88611e` and completed with the
+intended single missing-module error. The exact red checkpoint is retained in
+[T03 metadata](../t03_github_ci_20261204/metadata.json); raw logs stay outside Git.
+This evidence permits advancing the prepared implementation through its existing
+pre-transfer gates. It does not qualify that implementation, an observer,
+provider processing, receiving main, native sub-issue edges or a completed track.
+
+[Central PR #558](https://github.com/edithatogo/repository-standards/pull/558)
+coordinates [central issue #3](https://github.com/edithatogo/repository-standards/issues/3).
+Keep all green and provider gates pending until exact subsequent receipts exist;
+T30 remains in progress with no additional completed tasks.

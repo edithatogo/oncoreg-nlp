@@ -8,6 +8,30 @@
   "prs": [
     14,
     15,
-    17
-  ]
+    17,
+    26
+  ],
+  "coverage_qualification": {
+    "pr": 26,
+    "central_pr": "https://github.com/edithatogo/repository-standards/pull/558",
+    "red_checkpoint": {
+      "status": "expected_failure_observed",
+      "head_sha": "3d04a2c137061c06c5b1bb97339b768c302d4e3e",
+      "tree_sha": "aa5deb74f8f04685e203f78b1f311f8961f21c9d",
+      "tested_merge_sha": "cb880880e7b5219d0e4b90e86208a806fe88611e",
+      "run_id": 49919951841,
+      "run_attempt": 1,
+      "job_id": 153855584060,
+      "job_url": "https://github.com/edithatogo/oncoreg-nlp/actions/runs/49919951841/job/153855584060",
+      "conclusion": "failure",
+      "completed_at": "2026-12-16T23:01:50Z",
+      "tests_run": 43,
+      "errors": 1,
+      "expected_error": "ModuleNotFoundError: No module named 'scripts.coverage_report'",
+      "scope": "Tests-only red checkpoint; implementation qualification remains pending."
+    },
+    "hosted_green": "pending",
+    "processed_provider_pr": "pending",
+    "receiving_main": "pending"
+  }
 }

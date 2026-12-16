@@ -19,3 +19,24 @@ Tracking: [Issue #6](https://github.com/edithatogo/oncoreg-nlp/issues/6).
 ## Targeted validation policy
 
 Keep the complete small bootstrap and native synthetic suites until baseline qualification. Do not introduce a test-selection dependency to skip a handful of fast tests. Later expensive model, parser, corpus or statistical jobs use explicit immutable inputs, grouped shards and affected-component selectors. Keep stable mandatory gate names, conservative full-suite fallback for unknown impact, and full milestone runs. No automatic retries for deterministic failures or writes; one bounded retry only for evidenced transient synthetic/read-only failures. Adopt central repair proposals after independent acceptance, not a new mutator.
+
+## Coverage maintenance dependency — 17 December 2026
+
+T03.04 owns the [synthetic Rust coverage increment](../../../docs/coverage.md)
+under issue #1 and repository-standards #3. Preserve its separate generation,
+upload, processing and receiving-main observations. The exact inspected main
+`c481de8e6b400d9723c0bb1e48b98c8e4134e3e5` has passing native and maintenance
+workflows but no observed coverage report/upload/provider check. The prepared
+increment does not complete T17 or enable auto-merge; provider qualification and
+the existing pre-transfer guard remain acceptance gates.
+
+Draft [PR #26](https://github.com/edithatogo/oncoreg-nlp/pull/26) is the actual
+consumer proposal, owned by T03.04 under issue #1 and referenced here under issue
+#6 (parent issue #1). Its observed tests-only red checkpoint and pending hosted
+green qualification are recorded in the [T03 plan](../t03_github_ci_20261204/plan.md)
+and metadata: run `49919951841`, job `153855584060`, completed with the expected
+missing `scripts.coverage_report` import error. Draft
+[repository-standards PR #558](https://github.com/edithatogo/repository-standards/pull/558)
+coordinates central issue #3. The red observation does not establish hosted
+green, a processed provider report, receiving-main acceptance or auto-merge
+eligibility. T17 remains in progress with no additional completed tasks.

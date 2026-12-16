@@ -18,3 +18,56 @@ Status: proposed; verify current base and scope before edits.
 - [ ] T03.V Run applicable focused and integration checks; retain exact revision, result, limitations and rollback; reconcile metadata/track/PR.
 
 Tracking: [Issue #1](https://github.com/edithatogo/oncoreg-nlp/issues/1).
+
+## Coverage qualification increment — 17 December 2026
+
+Owning unit: T03.04, linked to repository-standards #3. See the
+[synthetic Rust coverage contract](../../../docs/coverage.md).
+
+Fresh receiving inspection at `c481de8e6b400d9723c0bb1e48b98c8e4134e3e5`
+supersedes the earlier native and ALint acquisition failures for those exact bytes:
+all seven push workflows passed. The
+[native job](https://github.com/edithatogo/oncoreg-nlp/actions/runs/49400848870/job/152049914421)
+ran Rust 1.99.1, fmt, Clippy and 25 synthetic integration tests. No coverage
+generation or Codecov upload exists at that receiving commit, and no provider
+check was observed. This is a bounded source/native observation, not overall
+T03 or scientific acceptance.
+
+The candidate adds source-bound LCOV generation from the existing Rust suite and
+an isolated OIDC upload job. Production source, compiler pin, Cargo dependencies,
+scientific inputs and auto-merge policy remain unchanged. The focused tests are
+prepared before implementation; the intended hosted red checkpoint is now
+observed below. Hosted green execution and final-head qualification remain
+required. Do not call the candidate qualified until the
+pinned pre-transfer guard, independent source/history/destination review, hosted
+checks, and exact PR plus receiving-main processed-provider receipts are recorded.
+
+### Actual PR checkpoint — hosted red observed, green pending
+
+Draft [PR #26](https://github.com/edithatogo/oncoreg-nlp/pull/26) now records this
+T03.04 work under issue #1, with the T17 maintenance dependency under issue #6.
+Its initial tests-only head is `3d04a2c137061c06c5b1bb97339b768c302d4e3e`;
+tree `aa5deb74f8f04685e203f78b1f311f8961f21c9d` matches the prepared tests-only
+checkpoint. The implementation remains a local candidate pending its own
+pre-transfer review and hosted qualification.
+
+[Source checks run 49919951841, attempt 1](https://github.com/edithatogo/oncoreg-nlp/actions/runs/49919951841)
+completed with `failure`; its
+[job 153855584060](https://github.com/edithatogo/oncoreg-nlp/actions/runs/49919951841/job/153855584060)
+logged checkout merge `cb880880e7b5219d0e4b90e86208a806fe88611e`, whose tree
+matches the tests-only head. The runner reported 43 tests and one error:
+`test_coverage_report` could not import `scripts.coverage_report`, with the
+expected `ModuleNotFoundError`. The other source verifier checks passed as
+logged. This meets the intended red checkpoint criterion; the workflow itself
+did not pass. The exact structured checkpoint is in this track's metadata.
+
+Hosted green Python/native/coverage/security checks, processed Codecov reports
+and provider-issued checks for the exact PR and receiving-main commits remain
+pending. No track task, scientific gate or release acceptance is completed by
+this red result.
+
+Central coordination is draft
+[repository-standards PR #558](https://github.com/edithatogo/repository-standards/pull/558)
+under [repository-standards issue #3](https://github.com/edithatogo/repository-standards/issues/3).
+This is cross-repository traceability, not track completion or a native sub-issue
+relationship. Keep the local pre-transfer controls on every subsequent update.
