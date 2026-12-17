@@ -48,8 +48,10 @@ Draft [PR #26](https://github.com/edithatogo/oncoreg-nlp/pull/26) now records th
 T03.04 work under issue #1, with the T17 maintenance dependency under issue #6.
 Its initial tests-only head is `3d04a2c137061c06c5b1bb97339b768c302d4e3e`;
 tree `aa5deb74f8f04685e203f78b1f311f8961f21c9d` matches the prepared tests-only
-checkpoint. The implementation remains a local candidate pending its own
-pre-transfer review and hosted qualification.
+checkpoint. The implementation subsequently passed its pre-transfer review and
+was received at head `d46864ad89a5b8fad26b743367c7430a62a57846`, tree
+`d5597effc32b071c31cd5eaa7ba6bb0386aa1472`. Its hosted qualification remains
+incomplete as recorded below.
 
 [Source checks run 49919951841, attempt 1](https://github.com/edithatogo/oncoreg-nlp/actions/runs/49919951841)
 completed with `failure`; its
@@ -71,3 +73,22 @@ Central coordination is draft
 under [repository-standards issue #3](https://github.com/edithatogo/repository-standards/issues/3).
 This is cross-repository traceability, not track completion or a native sub-issue
 relationship. Keep the local pre-transfer controls on every subsequent update.
+
+### Observed native coverage acquisition failure and bounded repair
+
+[Native run 49930207614, attempt 1](https://github.com/edithatogo/oncoreg-nlp/actions/runs/49930207614)
+ran against PR head `d46864ad89a5b8fad26b743367c7430a62a57846`.
+The existing synthetic job `153891477769` passed. Coverage job `153903366433`
+checked out that exact head and verified the pinned release archive checksum,
+then failed before coverage generation: the executable rejected the direct
+`--version` argument because its first argument must be `llvm-cov`.
+Upload job `153905240600` was skipped. Raw logs remain outside Git; the structured
+failure and upstream parser reference are retained in metadata.
+
+The repair adds only that required subcommand to the version probe. It preserves
+Rust 1.99.1, cargo-llvm-cov 0.8.7, the release checksum, the locked synthetic suite
+and all coverage/upload boundaries. Supplier source confirms the argument
+contract; no local consumer development tests were run under T25. The repaired
+head still requires the installed local pre-transfer guard, independent review
+and a fresh hosted run. No green coverage, provider processing or receiving-main
+qualification is inferred from the synthetic job or the corrected source.

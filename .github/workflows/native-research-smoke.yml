@@ -78,7 +78,7 @@ jobs:
           printf '%s  %s\n' "$CARGO_LLVM_COV_SHA256" "$RUNNER_TEMP/oncoreg-coverage-tool/tool.tar.gz" | sha256sum --check --strict
           tar -xzOf "$RUNNER_TEMP/oncoreg-coverage-tool/tool.tar.gz" cargo-llvm-cov > "$RUNNER_TEMP/oncoreg-coverage-tool/cargo-llvm-cov"
           chmod 0700 "$RUNNER_TEMP/oncoreg-coverage-tool/cargo-llvm-cov"
-          test "$("$RUNNER_TEMP/oncoreg-coverage-tool/cargo-llvm-cov" --version)" = 'cargo-llvm-cov 0.8.7'
+          test "$("$RUNNER_TEMP/oncoreg-coverage-tool/cargo-llvm-cov" llvm-cov --version)" = 'cargo-llvm-cov 0.8.7'
           printf '%s\n' "$RUNNER_TEMP/oncoreg-coverage-tool" >> "$GITHUB_PATH"
       - name: Measure existing locked synthetic Rust tests
         shell: bash

@@ -40,3 +40,11 @@ missing `scripts.coverage_report` import error. Draft
 coordinates central issue #3. The red observation does not establish hosted
 green, a processed provider report, receiving-main acceptance or auto-merge
 eligibility. T17 remains in progress with no additional completed tasks.
+
+Subsequent native run `49930207614` at PR head
+`d46864ad89a5b8fad26b743367c7430a62a57846` passed the existing synthetic job but
+failed coverage acquisition before measurement: the checksum-bound binary's
+direct version probe omitted its required `llvm-cov` subcommand. The source-only
+probe repair preserves the exact supplier version, compiler and frozen inputs.
+T03 metadata records the failed coverage job and skipped upload; fresh repaired-
+head execution, provider and receiving-main qualification remain pending.

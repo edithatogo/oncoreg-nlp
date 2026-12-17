@@ -18,8 +18,8 @@ Status: proposed. [Issue #10](https://github.com/edithatogo/oncoreg-nlp/issues/1
 T30.03 records actual [PR #26](https://github.com/edithatogo/oncoreg-nlp/pull/26),
 owned by T03.04 under issue #1 with the T17 dependency under issue #6 and this
 reconciliation under issue #10 (parent #1). Current main remains
-`c481de8e6b400d9723c0bb1e48b98c8e4134e3e5`; PR #26 is open and draft at tests-only
-head `3d04a2c137061c06c5b1bb97339b768c302d4e3e`, tree
+`c481de8e6b400d9723c0bb1e48b98c8e4134e3e5`; PR #26 is open and draft. Its tests-only
+checkpoint was head `3d04a2c137061c06c5b1bb97339b768c302d4e3e`, tree
 `aa5deb74f8f04685e203f78b1f311f8961f21c9d`.
 
 [Source checks run 49919951841](https://github.com/edithatogo/oncoreg-nlp/actions/runs/49919951841)
@@ -35,3 +35,12 @@ provider processing, receiving main, native sub-issue edges or a completed track
 coordinates [central issue #3](https://github.com/edithatogo/repository-standards/issues/3).
 Keep all green and provider gates pending until exact subsequent receipts exist;
 T30 remains in progress with no additional completed tasks.
+
+The subsequently received implementation is PR head
+`d46864ad89a5b8fad26b743367c7430a62a57846`, tree
+`d5597effc32b071c31cd5eaa7ba6bb0386aa1472`. Native run `49930207614`, attempt 1,
+passed synthetic job `153891477769`, failed coverage job `153903366433` at the
+supplier version probe after a successful checksum check, and skipped upload
+job `153905240600`. The exact head/failure and supplier parser are in T03 metadata.
+The bounded probe repair is not yet received or hosted-qualified. Reconcile its
+actual next head and run before any green/provider/main acceptance claim.

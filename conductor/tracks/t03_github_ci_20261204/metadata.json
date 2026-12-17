@@ -32,6 +32,44 @@
     },
     "hosted_green": "pending",
     "processed_provider_pr": "pending",
-    "receiving_main": "pending"
+    "receiving_main": "pending",
+    "native_probe_failure": {
+      "head_sha": "d46864ad89a5b8fad26b743367c7430a62a57846",
+      "tree_sha": "d5597effc32b071c31cd5eaa7ba6bb0386aa1472",
+      "run_id": 49930207614,
+      "run_attempt": 1,
+      "run_url": "https://github.com/edithatogo/oncoreg-nlp/actions/runs/49930207614",
+      "synthetic_job": {
+        "id": 153891477769,
+        "conclusion": "success",
+        "completed_at": "2026-12-16T23:39:03Z"
+      },
+      "coverage_job": {
+        "id": 153903366433,
+        "conclusion": "failure",
+        "completed_at": "2026-12-16T23:42:20Z",
+        "archive_checksum": "passed",
+        "error": "expected subcommand 'llvm-cov', found argument '--version'",
+        "coverage_generation": "not_executed"
+      },
+      "upload_job": {
+        "id": 153905240600,
+        "conclusion": "skipped"
+      },
+      "log_sha256": "ca3c1651e3406f665a5d87e3e8a428812fc7f217b10e3f40c70033b234901080"
+    },
+    "probe_repair": {
+      "status": "prepared_pending_pretransfer_and_hosted_qualification",
+      "direct_binary_arguments": [
+        "llvm-cov",
+        "--version"
+      ],
+      "supplier_version": "0.8.7",
+      "supplier_commit": "c9df45843b856adffbd891c3a9854927e9528523",
+      "supplier_cli_blob": "540a1f2a501aa0bb3517b7ed7618ecaeb29a8075",
+      "supplier_source": "https://github.com/taiki-e/cargo-llvm-cov/blob/c9df45843b856adffbd891c3a9854927e9528523/src/cli.rs",
+      "local_consumer_development_tests": "not_run_hosted_first_T25",
+      "hosted_repaired_head": "pending"
+    }
   }
 }

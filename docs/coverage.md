@@ -16,6 +16,12 @@ llvm-tools-preview, and runs the same Cargo targets with cargo-llvm-cov 0.8.7.
 The upstream Linux binary is bound to the release asset SHA-256; no Cargo
 production dependency, lock or scientific input changes.
 
+The pinned executable follows Cargo's subcommand calling convention: a direct
+version probe must pass `llvm-cov --version`. The later `cargo llvm-cov` producer
+already supplies that subcommand. This follows the
+[0.8.7 argument parser](https://github.com/taiki-e/cargo-llvm-cov/blob/c9df45843b856adffbd891c3a9854927e9528523/src/cli.rs);
+it does not change the tool version, release checksum, compiler or test scope.
+
 The report gate checks the current source against the Git commit, rejects
 untracked/changed/symlink sources, validates every line and count, requires all
 tracked Rust source files to remain represented, and refuses empty or wholly
