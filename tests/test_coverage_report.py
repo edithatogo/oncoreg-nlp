@@ -1,13 +1,17 @@
 """Authored LCOV examples test the report boundary, not production coverage."""
 
+from contextlib import redirect_stderr, redirect_stdout
 import hashlib
+import io
 import json
+import os
 from pathlib import Path
 import subprocess
 import tempfile
 import unittest
+from unittest.mock import patch
 
-from scripts.coverage_report import normalise_lcov, prepare_report, source_inventory
+from scripts.coverage_report import main, normalise_lcov, prepare_report, source_inventory
 
 
 def example_report(path='src/lib.rs', hits=2):
@@ -143,6 +147,75 @@ class SourceBoundReportTests(unittest.TestCase):
         self.raw.write_bytes(b'x' * (5 * 1024 * 1024 + 1))
         with self.assertRaises(ValueError):
             prepare_report(self.root, self.raw, self.output, self.receipt, self.commit)
+
+
+class RejectionDiagnosticTests(unittest.TestCase):
+    def rejection_reason(self, error):
+        output, errors = io.StringIO(), io.StringIO()
+        arguments = [
+            'coverage_report.py', '--root', '/fixture/source', '--input', '/fixture/raw.lcov',
+            '--output', '/fixture/output.lcov', '--receipt', '/fixture/receipt.json',
+            '--commit', '0' * 40,
+        ]
+        previous_mask = os.umask(0o077)
+        try:
+            with patch('sys.argv', arguments), \
+                    patch('scripts.coverage_report.prepare_report', side_effect=error), \
+                    redirect_stdout(output), redirect_stderr(errors):
+                result = main()
+        finally:
+            os.umask(previous_mask)
+        self.assertEqual(result, 1)
+        self.assertEqual(errors.getvalue(), '')
+        diagnostic = json.loads(output.getvalue())
+        self.assertEqual(set(diagnostic), {'status', 'reason'})
+        self.assertEqual(diagnostic['status'], 'rejected')
+        return diagnostic['reason']
+
+    def test_known_admission_failures_have_distinct_fixed_reason_codes(self):
+        expected = {
+            'commit mismatch': 'commit_mismatch',
+            'source bytes differ': 'source_bytes_differ',
+            'invalid counter': 'invalid_counter',
+            'untracked source path': 'untracked_source_path',
+            'inconsistent totals': 'inconsistent_totals',
+            'unsupported record': 'unsupported_record',
+            'incomplete source scope': 'incomplete_source_scope',
+            'no executed source lines': 'no_executed_source_lines',
+        }
+        for message, reason in expected.items():
+            with self.subTest(reason=reason):
+                self.assertEqual(self.rejection_reason(ValueError(message)), reason)
+
+    def test_io_decode_and_git_failures_emit_no_exception_values(self):
+        marker = 'fixture-value-must-not-be-logged'
+        examples = (
+            (OSError(marker), 'coverage_io_error'),
+            (UnicodeDecodeError('utf-8', marker.encode(), 0, 1, marker), 'coverage_decode_error'),
+            (subprocess.CalledProcessError(1, [marker], output=marker, stderr=marker), 'coverage_git_error'),
+            (subprocess.TimeoutExpired([marker], 30, output=marker, stderr=marker), 'coverage_git_error'),
+        )
+        for error, reason in examples:
+            with self.subTest(reason=reason):
+                self.assertEqual(self.rejection_reason(error), reason)
+
+    def test_unknown_and_custom_errors_keep_the_generic_reason(self):
+        class UntrustedError(ValueError):
+            def __str__(self):
+                raise AssertionError('exception stringification is forbidden')
+
+        class UntrustedText(str):
+            def __hash__(self):
+                raise AssertionError('untrusted mapping lookup is forbidden')
+
+        examples = (
+            ValueError('fixture-value-must-not-be-logged'),
+            ValueError('commit mismatch', 'fixture-value-must-not-be-logged'),
+            ValueError(UntrustedText('commit mismatch')),
+            UntrustedError('commit mismatch'),
+        )
+        for error in examples:
+            self.assertEqual(self.rejection_reason(error), 'invalid_coverage_report')
 
 
 if __name__ == '__main__':
