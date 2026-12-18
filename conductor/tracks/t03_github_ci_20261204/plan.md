@@ -116,10 +116,12 @@ The OIDC job validates only the same-run two-file artifact and uses an empty
 network root separate from the report. Production Rust, compiler, checksum,
 locked test targets and source/data permissions are unchanged.
 
-- [x] Observe the real LCOV rejection with bounded counts and the new hosted red.
-- [ ] Pass the installed local source/history guard and independent exact-tree review.
-- [ ] Observe hosted Python/native/coverage green on the implementation bytes.
-- [ ] Verify exact PR and receiving-main processed reports plus provider statuses.
+These are evidence checkpoints within T03.04, rather than additional track tasks:
+
+- Observed: the real LCOV rejection with bounded counts and the new hosted red.
+- Required before transfer: the installed local source/history guard and independent exact-tree review.
+- Required before integration: hosted Python/native/coverage green on the implementation bytes.
+- Required for provider acceptance: exact PR and receiving-main processed reports plus provider statuses.
 
 This remains T03.04 work linked to central issue #3; T03, T17 and T30 are not
 completed by a source repair or by any unobserved provider result.
