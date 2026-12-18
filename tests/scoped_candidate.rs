@@ -1,4 +1,4 @@
-use std::io::Write;
+use std::io::{self, Write};
 use std::process::{Command, Output, Stdio};
 
 use oncoreg_research::medallion::{
@@ -376,6 +376,59 @@ fn invalid_sources_and_evidence_limits_fail_without_source_value_errors() {
     );
 }
 
+fn write_cli_stdin(mut stdin: impl Write, input: &[u8]) -> io::Result<()> {
+    match stdin.write_all(input) {
+        Ok(()) => Ok(()),
+        Err(error) if error.kind() == io::ErrorKind::BrokenPipe => Ok(()),
+        Err(error) => Err(error),
+    }
+}
+
+struct FailingWriter {
+    kind: io::ErrorKind,
+    calls: usize,
+}
+
+impl Write for FailingWriter {
+    fn write(&mut self, _: &[u8]) -> io::Result<usize> {
+        self.calls += 1;
+        Err(io::Error::new(self.kind, "synthetic stdin failure"))
+    }
+
+    fn flush(&mut self) -> io::Result<()> {
+        Ok(())
+    }
+}
+
+#[test]
+fn cli_stdin_writer_preserves_complete_input() {
+    let input = b"fictional stdin\n";
+    let mut written = Vec::new();
+    write_cli_stdin(&mut written, input).unwrap();
+    assert_eq!(written.as_slice(), input);
+}
+
+#[test]
+fn cli_stdin_writer_accepts_early_pipe_closure_without_retry() {
+    let mut writer = FailingWriter {
+        kind: io::ErrorKind::BrokenPipe,
+        calls: 0,
+    };
+    assert!(write_cli_stdin(&mut writer, b"fictional stdin\n").is_ok());
+    assert_eq!(writer.calls, 1);
+}
+
+#[test]
+fn cli_stdin_writer_propagates_other_errors_without_retry() {
+    for kind in [io::ErrorKind::PermissionDenied, io::ErrorKind::InvalidData] {
+        let mut writer = FailingWriter { kind, calls: 0 };
+        let error = write_cli_stdin(&mut writer, b"fictional stdin\n").unwrap_err();
+        assert_eq!(error.kind(), kind);
+        assert_eq!(error.to_string(), "synthetic stdin failure");
+        assert_eq!(writer.calls, 1);
+    }
+}
+
 fn scoped_cli(subject: &str, time: &str, text: &str, digest: &str) -> Output {
     let mut child = Command::new(env!("CARGO_BIN_EXE_synoptic"))
         .args([
@@ -393,12 +446,8 @@ fn scoped_cli(subject: &str, time: &str, text: &str, digest: &str) -> Output {
         .stderr(Stdio::piped())
         .spawn()
         .expect("synthetic adapter starts");
-    child
-        .stdin
-        .take()
-        .unwrap()
-        .write_all(text.as_bytes())
-        .unwrap();
+    // Invalid arguments may close stdin early; the callers still verify every output.
+    write_cli_stdin(child.stdin.take().unwrap(), text.as_bytes()).unwrap();
     child.wait_with_output().unwrap()
 }
 

@@ -8,6 +8,111 @@
   "prs": [
     14,
     15,
-    17
-  ]
+    17,
+    26
+  ],
+  "coverage_qualification": {
+    "pr": 26,
+    "central_pr": "https://github.com/edithatogo/repository-standards/pull/558",
+    "red_checkpoint": {
+      "status": "expected_failure_observed",
+      "head_sha": "3d04a2c137061c06c5b1bb97339b768c302d4e3e",
+      "tree_sha": "aa5deb74f8f04685e203f78b1f311f8961f21c9d",
+      "tested_merge_sha": "cb880880e7b5219d0e4b90e86208a806fe88611e",
+      "run_id": 49919951841,
+      "run_attempt": 1,
+      "job_id": 153855584060,
+      "job_url": "https://github.com/edithatogo/oncoreg-nlp/actions/runs/49919951841/job/153855584060",
+      "conclusion": "failure",
+      "completed_at": "2026-12-16T23:01:50Z",
+      "tests_run": 43,
+      "errors": 1,
+      "expected_error": "ModuleNotFoundError: No module named 'scripts.coverage_report'",
+      "scope": "Tests-only red checkpoint; implementation qualification remains pending."
+    },
+    "hosted_green": "pending",
+    "processed_provider_pr": "pending",
+    "receiving_main": "pending",
+    "native_probe_failure": {
+      "head_sha": "d46864ad89a5b8fad26b743367c7430a62a57846",
+      "tree_sha": "d5597effc32b071c31cd5eaa7ba6bb0386aa1472",
+      "run_id": 49930207614,
+      "run_attempt": 1,
+      "run_url": "https://github.com/edithatogo/oncoreg-nlp/actions/runs/49930207614",
+      "synthetic_job": {
+        "id": 153891477769,
+        "conclusion": "success",
+        "completed_at": "2026-12-16T23:39:03Z"
+      },
+      "coverage_job": {
+        "id": 153903366433,
+        "conclusion": "failure",
+        "completed_at": "2026-12-16T23:42:20Z",
+        "archive_checksum": "passed",
+        "error": "expected subcommand 'llvm-cov', found argument '--version'",
+        "coverage_generation": "not_executed"
+      },
+      "upload_job": {
+        "id": 153905240600,
+        "conclusion": "skipped"
+      },
+      "log_sha256": "ca3c1651e3406f665a5d87e3e8a428812fc7f217b10e3f40c70033b234901080"
+    },
+    "probe_repair": {
+      "status": "prepared_pending_pretransfer_and_hosted_qualification",
+      "direct_binary_arguments": [
+        "llvm-cov",
+        "--version"
+      ],
+      "supplier_version": "0.8.7",
+      "supplier_commit": "c9df45843b856adffbd891c3a9854927e9528523",
+      "supplier_cli_blob": "540a1f2a501aa0bb3517b7ed7618ecaeb29a8075",
+      "supplier_source": "https://github.com/taiki-e/cargo-llvm-cov/blob/c9df45843b856adffbd891c3a9854927e9528523/src/cli.rs",
+      "local_consumer_development_tests": "not_run_hosted_first_T25",
+      "hosted_repaired_head": "passed_version_probe_and_native_tests_report_validation_failed"
+    },
+    "region_format_continuation": {
+      "observed_on": "2026-12-18",
+      "status": "implemented_pending_hosted_green_and_provider_qualification",
+      "strict_lcov_rejection": {
+        "head_sha": "145a8b71322f1dd52082b7d56d44ea34a037d29a",
+        "run_id": 50242277513,
+        "job_id": 154957598389,
+        "native_integration_tests_passed": 25,
+        "reported_lines": 114,
+        "observed_lines": 107,
+        "reported_hits": 112,
+        "observed_hits": 105,
+        "artifact_published": false
+      },
+      "diagnostic_source_green": {
+        "run_id": 50242277611,
+        "job_id": 154957455619,
+        "tests_run": 59,
+        "result": "passed"
+      },
+      "region_tests_red": {
+        "head_sha": "2a3a9158b2dc40e7899fb2509818f26b34041bb1",
+        "tree_sha": "bec9325d0f0fde14818efe84ab19defb5fbf11ef",
+        "run_id": 50243551158,
+        "job_id": 154961622379,
+        "tests_run": 68,
+        "errors_including_subtests": 53,
+        "expected_errors": [
+          "normalise_codecov import unavailable",
+          "report_format keyword unavailable"
+        ],
+        "status": "expected_hosted_failure_observed"
+      },
+      "supplier_format": "cargo-llvm-cov 0.8.7 --codecov",
+      "supplier_commit": "c9df45843b856adffbd891c3a9854927e9528523",
+      "receipt_schema": 2,
+      "semantics": "Per-line covered/total region fractions; partial lines preserved; not an independent Rust branch measurement.",
+      "legacy_lcov_validation": "unchanged_strict_rejection",
+      "local_consumer_tests": "not_run_under_hosted_first_T25",
+      "hosted_green": "pending",
+      "processed_provider_pr": "pending",
+      "receiving_main": "pending"
+    }
+  }
 }

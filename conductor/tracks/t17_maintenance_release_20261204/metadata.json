@@ -7,6 +7,18 @@
   "parent_issue": 1,
   "prs": [
     15,
-    17
-  ]
+    17,
+    26
+  ],
+  "coverage_qualification": {
+    "owning_task": "T03.04",
+    "pr": 26,
+    "red_checkpoint": "../t03_github_ci_20261204/metadata.json",
+    "red_status": "expected_failure_observed",
+    "hosted_green": "pending",
+    "processed_provider_pr": "pending",
+    "receiving_main": "pending",
+    "native_probe_failure": "../t03_github_ci_20261204/metadata.json",
+    "probe_repair": "pending_pretransfer_and_hosted_qualification"
+  }
 }
