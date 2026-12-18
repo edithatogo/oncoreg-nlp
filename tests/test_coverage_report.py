@@ -77,6 +77,81 @@ class LcovBoundaryTests(unittest.TestCase):
         self.assertEqual(summary, {'source_files': 2, 'lines_found': 4, 'lines_hit': 1})
 
 
+class CodecovRegionBoundaryTests(unittest.TestCase):
+    """Authored data exercises the pinned producer's per-line region fractions."""
+
+    def normalise(self, text, sources=None):
+        from scripts.coverage_report import normalise_codecov
+        return normalise_codecov(text, sources or {'src/lib.rs': 3}, Path('/checkout'))
+
+    def test_keeps_full_partial_and_zero_region_fractions_distinct(self):
+        raw = json.dumps({'coverage': {
+            '/checkout/src/lib.rs': {'3': '0/2', '2': '1/2', '1': '2/2'},
+            './src/module.rs': {'1': '0/1'},
+        }})
+        text, summary = self.normalise(raw, {'src/lib.rs': 3, 'src/module.rs': 2})
+        self.assertEqual(json.loads(text), {'coverage': {
+            'src/lib.rs': {'1': '2/2', '2': '1/2', '3': '0/2'},
+            'src/module.rs': {'1': '0/1'},
+        }})
+        self.assertEqual(summary, {'source_files': 2, 'lines_found': 4,
+                                  'lines_hit': 2, 'lines_full': 1, 'lines_partial': 1})
+        self.assertNotIn('/checkout', text)
+
+    def test_rejects_empty_wholly_missed_or_missing_source_scope(self):
+        cases = ({'coverage': {}}, {'coverage': {'src/lib.rs': {}}},
+                 {'coverage': {'src/lib.rs': {'1': '0/1'}}},
+                 {'coverage': {'src/module.rs': {'1': '1/1'}}})
+        for value in cases:
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                self.normalise(json.dumps(value))
+        with self.assertRaises(ValueError):
+            self.normalise('{"coverage":{"src/lib.rs":{"1":"1/1"}}}',
+                           {'src/lib.rs': 3, 'src/module.rs': 2})
+
+    def test_no_unknown_metadata_or_non_object_shapes_are_admitted(self):
+        cases = (None, [], True, 1, 'fixture text', {}, {'coverage': []},
+                 {'coverage': {'src/lib.rs': ['1/1']}},
+                 {'coverage': {'src/lib.rs': {'1': '1/1'}}, 'metadata': 'fixture text'},
+                 {'coverage': {'src/lib.rs': {'1': '1/1', 'name': 'fixture text'}}})
+        for value in cases:
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                self.normalise(json.dumps(value))
+
+    def test_rejects_duplicate_json_keys_at_every_depth(self):
+        cases = (
+            '{"coverage":{},"coverage":{"src/lib.rs":{"1":"1/1"}}}',
+            '{"coverage":{"src/lib.rs":{"1":"0/1"},"src/lib.rs":{"1":"1/1"}}}',
+            '{"coverage":{"src/lib.rs":{"1":"0/1","1":"1/1"}}}',
+        )
+        for raw in cases:
+            with self.subTest(raw=raw), self.assertRaises(ValueError):
+                self.normalise(raw)
+
+    def test_rejects_path_aliases_traversal_and_untracked_sources(self):
+        for path in ('../src/lib.rs', 'src/../lib.rs', '/elsewhere/src/lib.rs',
+                     '/checkout-other/src/lib.rs', 'tests/lib.rs', 'src/unknown.rs',
+                     'src/lib.rs\x00suffix'):
+            with self.subTest(path=path), self.assertRaises(ValueError):
+                self.normalise(json.dumps({'coverage': {path: {'1': '1/1'}}}))
+        with self.assertRaises(ValueError):
+            self.normalise(json.dumps({'coverage': {
+                'src/lib.rs': {'1': '0/1'}, '/checkout/src/lib.rs': {'1': '1/1'},
+            }}))
+
+    def test_line_positions_must_be_canonical_and_within_source(self):
+        for line in ('0', '4', '-1', '01', '1.0', '1-2', '1\n', str(2**63)):
+            with self.subTest(line=line), self.assertRaises(ValueError):
+                self.normalise(json.dumps({'coverage': {'src/lib.rs': {line: '1/1'}}}))
+
+    def test_only_bounded_canonical_region_fractions_are_accepted(self):
+        cases = (None, True, 1, 1.0, [], {}, '1', '1/0', '-1/2', '3/2',
+                 '01/2', '1/02', '1/2/3', '1/2\n', 'NaN', f'1/{2**63}')
+        for fraction in cases:
+            with self.subTest(fraction=fraction), self.assertRaises(ValueError):
+                self.normalise(json.dumps({'coverage': {'src/lib.rs': {'1': fraction}}}))
+
+
 class SourceBoundReportTests(unittest.TestCase):
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory()
@@ -114,6 +189,30 @@ class SourceBoundReportTests(unittest.TestCase):
     def test_commit_mismatch_fails_before_any_output(self):
         with self.assertRaises(ValueError):
             prepare_report(self.root, self.raw, self.output, self.receipt, '0' * 40)
+        self.assertFalse(self.output.exists())
+        self.assertFalse(self.receipt.exists())
+
+    def test_region_report_retains_fractions_and_binds_its_format_and_counts(self):
+        self.raw.write_text(json.dumps({'coverage': {
+            str(self.root / 'src/lib.rs'): {'1': '2/2', '2': '1/2', '3': '0/1'},
+        }}))
+        receipt = prepare_report(self.root, self.raw, self.output, self.receipt,
+                                 self.commit, report_format='codecov')
+        self.assertEqual(receipt['schema_version'], 2)
+        self.assertEqual(receipt['format'], 'codecov-regions-v1')
+        self.assertEqual(receipt['commit'], self.commit)
+        self.assertEqual(receipt['sha256'], hashlib.sha256(self.output.read_bytes()).hexdigest())
+        self.assertEqual(receipt['size_bytes'], self.output.stat().st_size)
+        self.assertEqual((receipt['source_files'], receipt['lines_found'], receipt['lines_hit'],
+                          receipt['lines_full'], receipt['lines_partial']), (1, 3, 2, 1, 1))
+        self.assertEqual(json.loads(self.output.read_text()), {
+            'coverage': {'src/lib.rs': {'1': '2/2', '2': '1/2', '3': '0/1'}},
+        })
+
+    def test_unsupported_format_cannot_fall_back_to_lcov(self):
+        with self.assertRaises(ValueError):
+            prepare_report(self.root, self.raw, self.output, self.receipt,
+                           self.commit, report_format='unknown')
         self.assertFalse(self.output.exists())
         self.assertFalse(self.receipt.exists())
 
