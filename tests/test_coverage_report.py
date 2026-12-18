@@ -218,5 +218,42 @@ class RejectionDiagnosticTests(unittest.TestCase):
             self.assertEqual(self.rejection_reason(error), 'invalid_coverage_report')
 
 
+class TotalsDiagnosticTests(unittest.TestCase):
+    def test_mismatch_diagnostic_contains_only_bounded_numeric_totals(self):
+        cases = (
+            (example_report().replace('LF:2', 'LF:3'), (3, 2, 1, 1)),
+            (example_report().replace('LH:1', 'LH:2'), (2, 2, 2, 1)),
+        )
+        for report, counters in cases:
+            with self.subTest(counters=counters):
+                output, errors = io.StringIO(), io.StringIO()
+                arguments = [
+                    'coverage_report.py', '--root', '/fixture/source',
+                    '--input', '/fixture/raw.lcov', '--output', '/fixture/output.lcov',
+                    '--receipt', '/fixture/receipt.json', '--commit', '0' * 40,
+                ]
+
+                def reject(*args, **kwargs):
+                    return normalise_lcov(report, {'src/lib.rs': 3}, Path('/checkout'))
+
+                previous_mask = os.umask(0o077)
+                try:
+                    with patch('sys.argv', arguments), \
+                            patch('scripts.coverage_report.prepare_report', side_effect=reject), \
+                            redirect_stdout(output), redirect_stderr(errors):
+                        result = main()
+                finally:
+                    os.umask(previous_mask)
+                self.assertEqual(result, 1)
+                self.assertEqual(errors.getvalue(), '')
+                self.assertEqual(json.loads(output.getvalue()), {
+                    'status': 'rejected', 'reason': 'inconsistent_totals',
+                    'totals': dict(zip(
+                        ('reported_lines', 'observed_lines', 'reported_hits', 'observed_hits'),
+                        counters,
+                    )),
+                })
+
+
 if __name__ == '__main__':
     unittest.main()
