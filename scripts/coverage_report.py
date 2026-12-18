@@ -1,4 +1,4 @@
-"""Admit only source-bound numeric LCOV from the authored synthetic Rust suite."""
+"""Admit only source-bound numeric coverage from the authored synthetic Rust suite."""
 
 import argparse
 import hashlib
@@ -138,7 +138,72 @@ def normalise_lcov(text, sources, root):
     return '\n'.join(normalised) + '\n', {'source_files': len(records), 'lines_found': found, 'lines_hit': hit}
 
 
-def prepare_report(root, raw, output, receipt_path, commit):
+def normalise_codecov(text, sources, root):
+    """Preserve the pinned producer's full, partial and missed region fractions."""
+    def unique_object(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError('duplicate json key')
+            result[key] = value
+        return result
+
+    try:
+        document = json.loads(text, object_pairs_hook=unique_object)
+    except RecursionError:
+        raise ValueError('invalid json shape') from None
+    if type(document) is not dict or set(document) != {'coverage'}:
+        raise ValueError('invalid json shape')
+    coverage = document['coverage']
+    if type(coverage) is not dict:
+        raise ValueError('invalid json shape')
+    records = {}
+    found = hit = full = partial = 0
+    prefix = str(root).rstrip('/') + '/'
+    for name, lines in coverage.items():
+        if '\0' in name or any(part == '..' for part in PurePosixPath(name).parts):
+            raise ValueError('invalid path')
+        if name.startswith(prefix):
+            name = name[len(prefix):]
+        elif name.startswith('./'):
+            name = name[2:]
+        if not SOURCE_PATH.fullmatch(name) or name not in sources:
+            raise ValueError('untracked source path')
+        if name in records:
+            raise ValueError('duplicate source')
+        if type(lines) is not dict:
+            raise ValueError('invalid json shape')
+        counts = {}
+        for position, fraction in lines.items():
+            if not re.fullmatch(r'[1-9][0-9]*', position):
+                raise ValueError('invalid source line')
+            number = int(position)
+            if not 1 <= number <= min(sources[name], 2**63 - 1):
+                raise ValueError('invalid source line')
+            if type(fraction) is not str or not re.fullmatch(
+                    r'(?:0|[1-9][0-9]*)/[1-9][0-9]*', fraction):
+                raise ValueError('invalid region fraction')
+            covered, total = map(int, fraction.split('/'))
+            if not 0 <= covered <= total <= 2**63 - 1:
+                raise ValueError('invalid region fraction')
+            counts[str(number)] = fraction
+            found += 1
+            hit += covered > 0
+            full += covered == total
+            partial += 0 < covered < total
+        records[name] = counts
+    if not records or set(records) != set(sources):
+        raise ValueError('incomplete source scope')
+    if not found or not hit:
+        raise ValueError('no executed source lines')
+    report = json.dumps({'coverage': records}, sort_keys=True, separators=(',', ':')) + '\n'
+    return report, {'source_files': len(records), 'lines_found': found,
+                    'lines_hit': hit, 'lines_full': full, 'lines_partial': partial}
+
+
+def prepare_report(root, raw, output, receipt_path, commit, report_format='lcov'):
+    if report_format not in ('lcov', 'codecov'):
+        raise ValueError('unsupported report format')
     root = root.resolve(strict=True)
     destinations = (output, receipt_path)
     if len({path.resolve() for path in (raw, *destinations)}) != 3:
@@ -147,16 +212,19 @@ def prepare_report(root, raw, output, receipt_path, commit):
         if destination.is_symlink() or destination.resolve().is_relative_to(root) or destination.exists():
             raise ValueError('unsafe report destination')
     sources = source_inventory(root, commit)
-    report, summary = normalise_lcov(bounded_read(raw).decode('utf-8'), sources, root)
+    normalise = normalise_codecov if report_format == 'codecov' else normalise_lcov
+    report, summary = normalise(bounded_read(raw).decode('utf-8'), sources, root)
     payload = report.encode('utf-8')
     receipt = {
-        'schema_version': 1,
+        'schema_version': 2 if report_format == 'codecov' else 1,
         'commit': commit,
         'scope': 'authored-synthetic-rust-source',
         **summary,
         'size_bytes': len(payload),
         'sha256': hashlib.sha256(payload).hexdigest(),
     }
+    if report_format == 'codecov':
+        receipt['format'] = 'codecov-regions-v1'
     for destination in destinations:
         destination.parent.mkdir(parents=True, exist_ok=True)
     with output.open('xb') as stream:
@@ -201,6 +269,10 @@ def rejection_reason(error):
         'no executed source lines': 'no_executed_source_lines',
         'report path collision': 'report_path_collision',
         'unsafe report destination': 'unsafe_report_destination',
+        'duplicate json key': 'duplicate_json_key',
+        'invalid json shape': 'invalid_json_shape',
+        'invalid region fraction': 'invalid_region_fraction',
+        'unsupported report format': 'unsupported_report_format',
     }
     if type(error) is ValueError and len(error.args) == 1 and type(error.args[0]) is str:
         return reasons.get(error.args[0], 'invalid_coverage_report')
@@ -230,10 +302,12 @@ def main():
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--receipt', type=Path, required=True)
     parser.add_argument('--commit', required=True)
+    parser.add_argument('--format', choices=('lcov', 'codecov'), default='lcov')
     args = parser.parse_args()
     os.umask(0o077)
     try:
-        receipt = prepare_report(args.root, args.input, args.output, args.receipt, args.commit)
+        receipt = prepare_report(args.root, args.input, args.output, args.receipt,
+                                 args.commit, report_format=args.format)
     except (OSError, ValueError, UnicodeError, subprocess.SubprocessError) as error:
         print(json.dumps(rejection_payload(error)))
         return 1

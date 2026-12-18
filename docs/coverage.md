@@ -25,15 +25,22 @@ it does not change the tool version, release checksum, compiler or test scope.
 The report gate checks the current source against the Git commit, rejects
 untracked/changed/symlink sources, validates every line and count, requires all
 tracked Rust source files to remain represented, and refuses empty or wholly
-unexecuted reports. Test and function names are discarded. Only repository-relative
-source paths and numeric line coverage reach the sanitized LCOV. The receipt
-binds its checksum, byte count, source-file count and executable/covered-line
-totals to the commit. Both files are generated outside the checkout.
+unexecuted reports. Only repository-relative source paths and the pinned
+producer's numeric region fractions reach the sanitized Codecov JSON. Test and
+function names are absent. Full, partial and missed lines remain distinct:
+`2/2`, `1/2` and `0/2` are not rounded to a binary hit. These fractions describe
+executed regions on each line; their denominators are not an independent measure
+of Rust branch coverage. The schema-2 receipt binds the format, checksum, byte
+count, source-file count and full/partial/positive-hit line totals to the commit.
+Both files are generated outside the checkout.
 
 The OIDC job receives only those two files from the same run and attempt. It
 checks the measured commit, checksum and numeric report shape, and executes no
 checked-out repository code. Its uploader uses explicit file selection, disabled
 automatic discovery, no scanner plugins, fail-on-error and short-lived OIDC.
+The uploader's working directory and network root are a fresh empty directory,
+separate from the two-file artifact. This prevents an artifact-only network
+inventory from being mistaken for a list of allowed source paths by the provider.
 Fork PRs retain native/coverage checks but do not enter this authenticated upload
 job. No patient, restricted, model or row-level research artifact is admitted.
 
@@ -46,8 +53,13 @@ uploads, source configuration, test success or a status with no processed report
 
 ## Validation and transfer
 
-The focused Python tests cover malformed/empty/inconsistent LCOV, omitted
-sources, wrong commits, changed source, symlinks and unsafe report destinations.
+The focused Python tests retain malformed/empty/inconsistent LCOV rejection and
+cover the current JSON contract: duplicate keys, unknown metadata, path aliases,
+invalid line bounds or fractions, omitted and wholly missed sources, wrong
+commits, changed source, symlinks and unsafe report destinations. Hosted tests
+also execute the actual data-only uploader verifier with authored artifacts,
+checking receipt/digest mismatches, partial-line preservation and inventory
+isolation.
 They are data-boundary fixtures; they are never uploaded as native coverage.
 Run the focused tests and complete bootstrap in hosted Actions under the existing
 T25 contract, and retain an actual red checkpoint before the implementation green.
@@ -59,6 +71,32 @@ revision. Its exact interpreter, package locks, scanner canaries, staged/full
 checks, independent historical/document review and destination review must pass
 before source transfer. This increment introduces no guard waiver, credential,
 paid entitlement, autonomous writer or release authorization.
+
+## Recorded producer compatibility failure — 18 December 2026
+
+At head `145a8b71322f1dd52082b7d56d44ea34a037d29a`, the
+[native coverage job](https://github.com/edithatogo/oncoreg-nlp/actions/runs/50242277513/job/154957598389)
+passed all 25 Rust integration tests, then rejected a real LCOV record whose
+summary reported 114 lines and 112 hits while its unique line records contained
+107 lines and 105 hits. The bounded diagnostic revealed counts only. All 59
+Python source tests passed in the companion source run. No report or upload was
+accepted from that failed coverage job.
+
+The compiler's pinned
+[LCOV exporter](https://github.com/rust-lang/llvm-project/blob/1b9c0d5ff9bbe7634aead059efe6b11a7eeba145/llvm/tools/llvm-cov/CoverageExporterLcov.cpp)
+uses different data paths for file line entries and function-derived summary
+totals. Overlapping function or closure lines can therefore produce this kind
+of mismatch. The observed counts establish the inconsistency; the supplier
+source explains a compatible mechanism without inventing a corrected report.
+
+The candidate instead selects the existing pinned tool's `--codecov` export.
+Its [serializer](https://github.com/taiki-e/cargo-llvm-cov/blob/c9df45843b856adffbd891c3a9854927e9528523/src/json.rs)
+deduplicates region locations and exports covered/total region fractions per
+line in the supported [Codecov custom format](https://docs.codecov.com/docs/codecov-custom-coverage-format).
+The prior LCOV validator continues to reject inconsistent totals. Compiler,
+release checksum, native test targets, source binding and OIDC permissions are
+unchanged. The new format requires its own hosted green and actual provider
+qualification; successful legacy tests do not establish that result.
 
 ## Acquisition references
 

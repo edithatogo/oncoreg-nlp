@@ -69,7 +69,50 @@
       "supplier_cli_blob": "540a1f2a501aa0bb3517b7ed7618ecaeb29a8075",
       "supplier_source": "https://github.com/taiki-e/cargo-llvm-cov/blob/c9df45843b856adffbd891c3a9854927e9528523/src/cli.rs",
       "local_consumer_development_tests": "not_run_hosted_first_T25",
-      "hosted_repaired_head": "pending"
+      "hosted_repaired_head": "passed_version_probe_and_native_tests_report_validation_failed"
+    },
+    "region_format_continuation": {
+      "observed_on": "2026-12-18",
+      "status": "implemented_pending_hosted_green_and_provider_qualification",
+      "strict_lcov_rejection": {
+        "head_sha": "145a8b71322f1dd52082b7d56d44ea34a037d29a",
+        "run_id": 50242277513,
+        "job_id": 154957598389,
+        "native_integration_tests_passed": 25,
+        "reported_lines": 114,
+        "observed_lines": 107,
+        "reported_hits": 112,
+        "observed_hits": 105,
+        "artifact_published": false
+      },
+      "diagnostic_source_green": {
+        "run_id": 50242277611,
+        "job_id": 154957455619,
+        "tests_run": 59,
+        "result": "passed"
+      },
+      "region_tests_red": {
+        "head_sha": "2a3a9158b2dc40e7899fb2509818f26b34041bb1",
+        "tree_sha": "bec9325d0f0fde14818efe84ab19defb5fbf11ef",
+        "run_id": 50243551158,
+        "job_id": 154961622379,
+        "tests_run": 68,
+        "errors_including_subtests": 53,
+        "expected_errors": [
+          "normalise_codecov import unavailable",
+          "report_format keyword unavailable"
+        ],
+        "status": "expected_hosted_failure_observed"
+      },
+      "supplier_format": "cargo-llvm-cov 0.8.7 --codecov",
+      "supplier_commit": "c9df45843b856adffbd891c3a9854927e9528523",
+      "receipt_schema": 2,
+      "semantics": "Per-line covered/total region fractions; partial lines preserved; not an independent Rust branch measurement.",
+      "legacy_lcov_validation": "unchanged_strict_rejection",
+      "local_consumer_tests": "not_run_under_hosted_first_T25",
+      "hosted_green": "pending",
+      "processed_provider_pr": "pending",
+      "receiving_main": "pending"
     }
   }
 }

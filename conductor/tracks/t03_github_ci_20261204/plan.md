@@ -92,3 +92,34 @@ contract; no local consumer development tests were run under T25. The repaired
 head still requires the installed local pre-transfer guard, independent review
 and a fresh hosted run. No green coverage, provider processing or receiving-main
 qualification is inferred from the synthetic job or the corrected source.
+
+## 18 December 2026 — source-bound region format
+
+The acquisition probe is now verified on the existing pinned tool. The real
+coverage job at `145a8b71322f1dd52082b7d56d44ea34a037d29a` ran all 25 Rust
+integration tests, then rejected inconsistent LCOV summary counts. Its bounded
+diagnostic reported 114/112 summary lines/hits versus 107/105 unique line entries;
+59 Python source tests passed. The failure and the absence of any upload remain
+explicit in metadata and the coverage contract.
+
+A new tests-only checkpoint at `2a3a9158b2dc40e7899fb2509818f26b34041bb1`
+completed the expected hosted red: run 50243551158, job 154961622379 executed
+68 tests and recorded 53 errors including subtests, all from the missing new
+normalizer or format argument. No consumer development tests ran locally.
+
+The implementation uses the same pinned producer's Codecov JSON region fractions
+and a strict schema-2 source-bound receipt. Duplicate keys, missing sources,
+invalid physical line bounds, out-of-range counters and extra metadata fail
+closed. Full, partial and missed line coverage remain distinct. The LCOV gate
+still rejects inconsistent totals; no totals are rewritten to force acceptance.
+The OIDC job validates only the same-run two-file artifact and uses an empty
+network root separate from the report. Production Rust, compiler, checksum,
+locked test targets and source/data permissions are unchanged.
+
+- [x] Observe the real LCOV rejection with bounded counts and the new hosted red.
+- [ ] Pass the installed local source/history guard and independent exact-tree review.
+- [ ] Observe hosted Python/native/coverage green on the implementation bytes.
+- [ ] Verify exact PR and receiving-main processed reports plus provider statuses.
+
+This remains T03.04 work linked to central issue #3; T03, T17 and T30 are not
+completed by a source repair or by any unobserved provider result.
