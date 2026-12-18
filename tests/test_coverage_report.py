@@ -219,6 +219,29 @@ class RejectionDiagnosticTests(unittest.TestCase):
 
 
 class TotalsDiagnosticTests(unittest.TestCase):
+    def test_invalid_or_custom_totals_never_reach_the_diagnostic(self):
+        from scripts.coverage_report import TotalsMismatch, rejection_payload
+
+        class UntrustedTotals(TotalsMismatch):
+            def __str__(self):
+                raise AssertionError('exception stringification is forbidden')
+
+        class UntrustedValue:
+            def __str__(self):
+                raise AssertionError('value stringification is forbidden')
+
+        examples = [TotalsMismatch(), TotalsMismatch(1, 2, 3),
+                    TotalsMismatch(1, 2, 3, 4, 5), UntrustedTotals(3, 2, 1, 1)]
+        for value in (True, -1, 2**63, 1.0, 'fixture-value-must-not-be-logged', UntrustedValue()):
+            for index in range(4):
+                counters = [3, 2, 1, 1]
+                counters[index] = value
+                examples.append(TotalsMismatch(*counters))
+        for error in examples:
+            self.assertEqual(rejection_payload(error), {
+                'status': 'rejected', 'reason': 'invalid_coverage_report',
+            })
+
     def test_mismatch_diagnostic_contains_only_bounded_numeric_totals(self):
         cases = (
             (example_report().replace('LF:2', 'LF:3'), (3, 2, 1, 1)),

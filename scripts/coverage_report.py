@@ -13,6 +13,10 @@ MAX_BYTES = 5 * 1024 * 1024
 SOURCE_PATH = re.compile(r'src/(?:[A-Za-z0-9_-][A-Za-z0-9_.-]*/)*[A-Za-z0-9_-][A-Za-z0-9_.-]*\.rs')
 
 
+class TotalsMismatch(ValueError):
+    """An admission failure carrying only reported and observed numeric totals."""
+
+
 def bounded_read(path):
     info = path.lstat()
     if not stat.S_ISREG(info.st_mode) or info.st_size > MAX_BYTES:
@@ -90,7 +94,7 @@ def normalise_lcov(text, sources, root):
                 raise ValueError('incomplete record')
             found, hit = len(counts), sum(value > 0 for value in counts.values())
             if totals != {'LF': found, 'LH': hit}:
-                raise ValueError('inconsistent totals')
+                raise TotalsMismatch(totals['LF'], found, totals['LH'], hit)
             records[current] = dict(counts)
             current, counts, totals = None, {}, {}
             continue
@@ -203,6 +207,22 @@ def rejection_reason(error):
     return 'invalid_coverage_report'
 
 
+def rejection_payload(error):
+    """Expose bounded aggregate counts only for the exact internal error type."""
+    if type(error) is TotalsMismatch:
+        values = error.args
+        if len(values) == 4 and all(type(value) is int and 0 <= value <= 2**63 - 1
+                                    for value in values):
+            return {
+                'status': 'rejected', 'reason': 'inconsistent_totals',
+                'totals': dict(zip(
+                    ('reported_lines', 'observed_lines', 'reported_hits', 'observed_hits'),
+                    values,
+                )),
+            }
+    return {'status': 'rejected', 'reason': rejection_reason(error)}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root', type=Path, required=True)
@@ -215,7 +235,7 @@ def main():
     try:
         receipt = prepare_report(args.root, args.input, args.output, args.receipt, args.commit)
     except (OSError, ValueError, UnicodeError, subprocess.SubprocessError) as error:
-        print(json.dumps({'status': 'rejected', 'reason': rejection_reason(error)}))
+        print(json.dumps(rejection_payload(error)))
         return 1
     print(json.dumps({'status': 'validated', **receipt}, sort_keys=True))
     return 0
