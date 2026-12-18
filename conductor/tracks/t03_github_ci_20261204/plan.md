@@ -125,3 +125,19 @@ These are evidence checkpoints within T03.04, rather than additional track tasks
 
 This remains T03.04 work linked to central issue #3; T03, T17 and T30 are not
 completed by a source repair or by any unobserved provider result.
+
+### Observed native stdin harness failure
+
+[Native run 50245289031](https://github.com/edithatogo/oncoreg-nlp/actions/runs/50245289031)
+at PR #26 head `ac8591773b6f22b00322649f061fa107aa4829d7` failed in
+job `154967323312`: the scoped CLI invalid-argument test encountered `BrokenPipe`
+while writing stdin after the child had already rejected its arguments. The
+other eleven scoped candidate tests passed; dependent coverage jobs were skipped.
+
+The bounded repair changes only the test harness to accept `BrokenPipe` from
+stdin writes and propagate other write errors. Child exit, stdout and stderr
+assertions, production Rust, dependencies and workflow gates remain unchanged.
+Three deterministic writer tests cover complete delivery, early closure and
+other errors without retries. No consumer tests ran locally under T25. This
+observed failure is the red checkpoint; exact repaired-head hosted green,
+pre-transfer controls and PR/receiving-main provider acceptance remain required.
