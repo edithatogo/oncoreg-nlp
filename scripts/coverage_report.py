@@ -163,6 +163,46 @@ def prepare_report(root, raw, output, receipt_path, commit):
     return receipt
 
 
+def rejection_reason(error):
+    """Return a fixed code without formatting or returning exception values."""
+    if isinstance(error, UnicodeError):
+        return 'coverage_decode_error'
+    if isinstance(error, subprocess.SubprocessError):
+        return 'coverage_git_error'
+    if isinstance(error, OSError):
+        return 'coverage_io_error'
+    reasons = {
+        'unsupported report or source': 'unsupported_report_or_source',
+        'oversized report or source': 'oversized_report_or_source',
+        'invalid commit': 'invalid_commit',
+        'commit mismatch': 'commit_mismatch',
+        'unsupported source': 'unsupported_source',
+        'source symlink': 'source_symlink',
+        'source bytes differ': 'source_bytes_differ',
+        'untracked or missing source': 'untracked_or_missing_source',
+        'invalid counter': 'invalid_counter',
+        'invalid path': 'invalid_path',
+        'untracked source path': 'untracked_source_path',
+        'incomplete record': 'incomplete_record',
+        'inconsistent totals': 'inconsistent_totals',
+        'invalid record': 'invalid_record',
+        'nested record': 'nested_record',
+        'duplicate source': 'duplicate_source',
+        'record without source': 'record_without_source',
+        'invalid line counter': 'invalid_line_counter',
+        'invalid source line': 'invalid_source_line',
+        'duplicate total': 'duplicate_total',
+        'unsupported record': 'unsupported_record',
+        'incomplete source scope': 'incomplete_source_scope',
+        'no executed source lines': 'no_executed_source_lines',
+        'report path collision': 'report_path_collision',
+        'unsafe report destination': 'unsafe_report_destination',
+    }
+    if type(error) is ValueError and len(error.args) == 1 and type(error.args[0]) is str:
+        return reasons.get(error.args[0], 'invalid_coverage_report')
+    return 'invalid_coverage_report'
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root', type=Path, required=True)
@@ -174,8 +214,8 @@ def main():
     os.umask(0o077)
     try:
         receipt = prepare_report(args.root, args.input, args.output, args.receipt, args.commit)
-    except (OSError, ValueError, UnicodeError, subprocess.SubprocessError):
-        print(json.dumps({'status': 'rejected', 'reason': 'invalid_coverage_report'}))
+    except (OSError, ValueError, UnicodeError, subprocess.SubprocessError) as error:
+        print(json.dumps({'status': 'rejected', 'reason': rejection_reason(error)}))
         return 1
     print(json.dumps({'status': 'validated', **receipt}, sort_keys=True))
     return 0
