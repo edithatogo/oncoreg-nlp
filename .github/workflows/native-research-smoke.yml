@@ -195,3 +195,22 @@ jobs:
           (Path(os.environ['RUNNER_TEMP']) / 'oncoreg-codecov-network').mkdir(mode=0o700)
           print(json.dumps({'status': 'validated', 'commit': receipt['commit'], 'sha256': receipt['sha256']}))
           PY
+      - name: Upload only validated synthetic Rust line coverage
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          version: v11.3.2
+          use_oidc: true
+          files: ${{ runner.temp }}/oncoreg-coverage/coverage.json
+          working-directory: ${{ runner.temp }}/oncoreg-codecov-network
+          root_dir: ${{ runner.temp }}/oncoreg-codecov-network
+          disable_search: true
+          disable_file_fixes: true
+          disable_safe_directory: true
+          disable_telem: true
+          plugins: noop
+          cleanup: true
+          fail_ci_if_error: true
+          override_commit: ${{ github.event.pull_request.head.sha || github.sha }}
+          override_pr: ${{ github.event.pull_request.number || '' }}
+          slug: edithatogo/oncoreg-nlp
+          name: synthetic-rust-line-coverage
