@@ -7,7 +7,7 @@ Status: proposed; verify current base and scope before edits.
 - [~] T03.02 Verify source, shared privacy/community and native required-check names; enrol central standards by reviewed change — central registry PR #284 merged; exact entry read back from central main; consumer source/hosted gates remain open.
 - [ ] T03.03 Apply zero-human-approval ruleset with checks, conversation resolution, no deletion/force push, recovery; verify actual settings
 - [~] T03.04 Enable Renovate proposals and pinned reusable CI after lock/coverage/provider qualification; no automerge until proven — checkpoint: Renovate provider active: migration PR #15 observed. Keep automerge disabled and do not claim a qualified update.
-- [~] T03.05 Add central conflict observer via existing generator; test bounded dedupe/proposals, private queue boundary; no remote writer — checkpoint: Exact central read-only consumer caller refreshed to merged #285 (completed-only workflow-run wakeup); hosted consumer execution pending.
+- [~] T03.05 Add central conflict observer via existing generator; test bounded dedupe/proposals, private queue boundary; no remote writer — checkpoint: PR #27 received the read-only caller at 03f6838. Push and completed-workflow checks passed. Daily catch-up and proposals have separate gates.
 - [ ] T03.06 Measure schedule freshness, failures, repair and dependency latency; document alert escalation
 
 - [ ] T03.07 Verify effective community files, local declaration, private reporting, issue chooser, PR template and support; preserve inherited defaults
@@ -142,17 +142,18 @@ other errors without retries. No consumer tests ran locally under T25. This
 observed failure is the red checkpoint; exact repaired-head hosted green,
 pre-transfer controls and PR/receiving-main provider acceptance remain required.
 
-### T03.04 supported conflict observation, 26 December 2026
+### T03.05 supported conflict observation, 26 December 2026
 
 [Run 51925758299](https://github.com/edithatogo/oncoreg-nlp/actions/runs/51925758299)
-failed before a job started on PR #27. The old target-event caller also
-failed on the four preceding PR events. Use the shared read-only observer
-on completion of the native smoke or source checks. Retain the default
-branch push, manual dispatch and daily sweep for conflicted changes.
-The old caller runs from the default branch until the change lands.
+failed before creating a job on PR #27. The four preceding target events also
+failed at startup. The replacement observes Native research smoke and Source
+checks on completion. It retains main pushes, manual dispatch and the daily
+sweep. It does not execute pull request code or write to the repository.
 
-- [x] Compare the existing caller to the reviewed renderer. Check both
-  workflow names and bind the workflow and its implementation to one pin.
-- [ ] Require new head receipts for #27, then verify the receiving push and
-  completed-workflow observer. Record startup failures separately from job
-  checks. Revert this caller independently if it regresses.
+At `84a2e5d59611f31dc2a9c205eebc9c11c0cb6fc4`, both the
+[push](https://github.com/edithatogo/oncoreg-nlp/actions/runs/51927177925)
+and [workflow completion](https://github.com/edithatogo/oncoreg-nlp/actions/runs/51927245453)
+passed. The [source check](https://github.com/edithatogo/oncoreg-nlp/actions/runs/51927177499)
+correctly rejected a completed checkpoint counted as an extra task.
+This record belongs to existing T03.05. Keep progress unchanged, require
+a fresh passing source run and revert the caller separately if it regresses.

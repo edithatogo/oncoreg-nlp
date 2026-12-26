@@ -9,7 +9,8 @@
     14,
     15,
     17,
-    26
+    26,
+    27
   ],
   "coverage_qualification": {
     "pr": 26,
@@ -30,9 +31,35 @@
       "expected_error": "ModuleNotFoundError: No module named 'scripts.coverage_report'",
       "scope": "Tests-only red checkpoint; implementation qualification remains pending."
     },
-    "hosted_green": "pending",
-    "processed_provider_pr": "pending",
-    "receiving_main": "pending",
+    "hosted_green": {
+      "commit": "6f710447ec8d5e7ed8027462cac012550dd4a98c",
+      "run_id": 50246392635,
+      "attempt": 1,
+      "jobs": {
+        "synthetic": 154970957851,
+        "coverage": 154971282525,
+        "coverage-upload": 154971501694
+      },
+      "artifact_id": 17204506370,
+      "report_sha256": "2722d86dc1cea97c6eeabb949df22a8d5f85ba91025889d61e7ec1bc9abd9a00",
+      "codecov": "complete",
+      "patch_check_or_status_id": 154971668879
+    },
+    "processed_provider_pr": "complete",
+    "receiving_main": {
+      "commit": "bcd57059396a9f2dfc9e6378591b5bb38fcdc73b",
+      "run_id": 50247259833,
+      "attempt": 1,
+      "jobs": {
+        "synthetic": 154973778966,
+        "coverage": 154973909062,
+        "coverage-upload": 154974088412
+      },
+      "artifact_id": 17204946002,
+      "report_sha256": "2722d86dc1cea97c6eeabb949df22a8d5f85ba91025889d61e7ec1bc9abd9a00",
+      "codecov": "complete",
+      "patch_check_or_status_id": 61963095964
+    },
     "native_probe_failure": {
       "head_sha": "d46864ad89a5b8fad26b743367c7430a62a57846",
       "tree_sha": "d5597effc32b071c31cd5eaa7ba6bb0386aa1472",
@@ -114,5 +141,43 @@
       "processed_provider_pr": "pending",
       "receiving_main": "pending"
     }
+  },
+  "toolchain_receipts": {
+    "pr": 27,
+    "native_pr": {
+      "commit": "7c155cac4ee3d0e347caa797f55c79d2e985289b",
+      "run_id": 51926789303,
+      "attempt": 1,
+      "jobs": {
+        "synthetic": 160546496511,
+        "coverage": 160546612854,
+        "coverage-upload": 160546814911
+      },
+      "artifact_id": 17903712278,
+      "report_sha256": "bc85b182d36fd377acabc7c687dc7d04bce007b7a6afdcc6fca298b2849efce5",
+      "codecov": "complete",
+      "patch_check_or_status_id": 160546925753
+    },
+    "native_main": {
+      "commit": "84a2e5d59611f31dc2a9c205eebc9c11c0cb6fc4",
+      "run_id": 51927177518,
+      "attempt": 1,
+      "jobs": {
+        "synthetic": 160547724477,
+        "coverage": 160548321745,
+        "coverage-upload": 160548561046
+      },
+      "artifact_id": 17904091859,
+      "report_sha256": "bc85b182d36fd377acabc7c687dc7d04bce007b7a6afdcc6fca298b2849efce5",
+      "codecov": "complete",
+      "patch_check_or_status_id": 62585621248
+    },
+    "source_check_failed": {
+      "pr": 51926789357,
+      "main": 51927177499,
+      "reason": "conductor-track-reconciliation"
+    },
+    "observer_push": 51927177925,
+    "observer_workflow_run": 51927245453
   }
 }
