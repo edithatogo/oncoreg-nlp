@@ -44,3 +44,13 @@ supplier version probe after a successful checksum check, and skipped upload
 job `153905240600`. The exact head/failure and supplier parser are in T03 metadata.
 The bounded probe repair is not yet received or hosted-qualified. Reconcile its
 actual next head and run before any green/provider/main acceptance claim.
+
+### 26 December receipt reconciliation
+
+PR #26 merged at `bcd57059396a9f2dfc9e6378591b5bb38fcdc73b`.
+The final head and main both passed native smoke, coverage and upload.
+For #26 and #27, the report digests matched the exact commit receipts,
+Codecov returned complete totals and each commit had a passing patch
+check or status. See the [T03 records](../t03_github_ci_20261204/metadata.json).
+PR #27 still failed the separate progress check. Keep that hold until
+a fresh hosted run passes. No issue, sub-issue or track was closed.

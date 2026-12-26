@@ -23,9 +23,10 @@ Status: proposed. [Issue #10](https://github.com/edithatogo/oncoreg-nlp/issues/1
 
 ## T25.02 toolchain parity, 26 December 2026
 
-- [~] Reproduce the synthetic job rejecting the version installed by the
-  reviewed Rust toolchain update. Use the exact channel in rust-toolchain.toml
-  for both native jobs and the replay. Reject floating and mismatched releases.
-  Preserve all locks, fixture inputs, scorers, coverage and admission gates.
-- [ ] Require fresh hosted smoke, coverage, replay and source receipts. Keep
-  research and release status unchanged. Roll back only the CI repair if needed.
+PR #27 restored exact toolchain parity for native jobs and the synthetic
+replay after #24. The [PR](https://github.com/edithatogo/oncoreg-nlp/actions/runs/51926789303)
+and [main](https://github.com/edithatogo/oncoreg-nlp/actions/runs/51927177518)
+runs passed all three jobs. [T03 metadata](../t03_github_ci_20261204/metadata.json)
+records the exact commits, report hashes and provider results. The separate
+source reconciliation failed on both revisions. Keep the existing T25.02
+task open. This checkpoint changes no research, access or release status.

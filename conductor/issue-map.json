@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "repository": "edithatogo/oncoreg-nlp",
-  "observed_base": "c481de8e6b400d9723c0bb1e48b98c8e4134e3e5",
-  "as_of": "2026-12-17",
+  "observed_base": "84a2e5d59611f31dc2a9c205eebc9c11c0cb6fc4",
+  "as_of": "2026-12-26",
   "native_sub_issue_status": "unsupported_by_current_connector_not_verified",
   "parents": [
     {
@@ -42,7 +42,8 @@
         14,
         15,
         17,
-        26
+        26,
+        27
       ]
     },
     {
@@ -152,7 +153,8 @@
         14,
         17,
         18,
-        26
+        26,
+        27
       ]
     },
     {
@@ -187,11 +189,6 @@
       "prs": []
     }
   ],
-  "observed_open_prs": [
-    22,
-    23,
-    24,
-    26
-  ],
-  "note": "Issues #1 and #2 have explicit linked checklists; native GitHub sub-issue relationships not created. PR references added only when actual PR exists. Draft coverage PR #26 belongs to T03.04 and the T17 maintenance dependency, with T30 reconciliation under issue #10 and central coordination at https://github.com/edithatogo/repository-standards/pull/558. Hosted red run 49919951841 observed the intended missing-module failure; exact head/tree/merge/job evidence is recorded in T03 metadata. Hosted green, processed provider and receiving-main coverage qualification remain pending. Implementation head d46864ad89a5b8fad26b743367c7430a62a57846 then ran native workflow 49930207614: synthetic passed, coverage failed at the supplier version probe after a successful checksum check, and upload was skipped. T03 metadata records the bounded subcommand repair, with pre-transfer and repaired-head hosted qualification still pending."
+  "observed_open_prs": [],
+  "note": "Issues #1 and #2 retain linked checklists. The review did not verify native sub-issue edges. PR #26 supplied T03.04 coverage evidence. PR #27 restored native toolchain parity and conflict observation under T25.02 and T03.05. See T03 metadata for the separate source reconciliation failure. No track or issue closure is implied."
 }
