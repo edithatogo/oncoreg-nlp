@@ -141,3 +141,18 @@ Three deterministic writer tests cover complete delivery, early closure and
 other errors without retries. No consumer tests ran locally under T25. This
 observed failure is the red checkpoint; exact repaired-head hosted green,
 pre-transfer controls and PR/receiving-main provider acceptance remain required.
+
+### T03.04 supported conflict observation, 26 December 2026
+
+[Run 51925758299](https://github.com/edithatogo/oncoreg-nlp/actions/runs/51925758299)
+failed before a job started on PR #27. The old target-event caller also
+failed on the four preceding PR events. Use the shared read-only observer
+on completion of the native smoke or source checks. Retain the default
+branch push, manual dispatch and daily sweep for conflicted changes.
+The old caller runs from the default branch until the change lands.
+
+- [x] Compare the existing caller to the reviewed renderer. Check both
+  workflow names and bind the workflow and its implementation to one pin.
+- [ ] Require new head receipts for #27, then verify the receiving push and
+  completed-workflow observer. Record startup failures separately from job
+  checks. Revert this caller independently if it regresses.
