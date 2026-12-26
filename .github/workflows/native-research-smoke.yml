@@ -18,13 +18,16 @@ jobs:
         with:
           persist-credentials: false
           submodules: false
+      - name: Read the exact repository toolchain
+        id: rust
+        run: python3 -m scripts.rust_toolchain >> "$GITHUB_OUTPUT"
       - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca
         with:
-          toolchain: '1.100.1'
+          toolchain: ${{ steps.rust.outputs.release }}
           components: rustfmt, clippy
       - name: Verify exact compiler and locked synthetic checks
         run: |
-          test "$(rustc --version | cut -d ' ' -f 2)" = '1.99.1'
+          python3 -m scripts.rust_toolchain --check
           cargo --version
           cargo fmt --all --check
           cargo clippy --workspace --all-targets --locked --offline -- -D warnings
@@ -60,9 +63,12 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
           submodules: false
+      - name: Read the exact repository toolchain
+        id: rust
+        run: python3 -m scripts.rust_toolchain >> "$GITHUB_OUTPUT"
       - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca
         with:
-          toolchain: '1.100.1'
+          toolchain: ${{ steps.rust.outputs.release }}
           components: rustfmt, clippy, llvm-tools-preview
       - name: Install checksum-bound coverage tool
         shell: bash
@@ -85,7 +91,7 @@ jobs:
         run: |
           set -euo pipefail
           umask 077
-          test "$(rustc --version | cut -d ' ' -f 2)" = '1.99.1'
+          python3 -m scripts.rust_toolchain --check
           cargo llvm-cov --version
           cargo llvm-cov --workspace --all-targets --locked --offline --codecov \
             --ignore-filename-regex '(^|/)tests/' --output-path "$RUNNER_TEMP/oncoreg-raw.json"

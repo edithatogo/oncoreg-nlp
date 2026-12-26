@@ -8,6 +8,7 @@ import re
 import subprocess
 import sys
 
+from scripts.rust_toolchain import require_compiler
 from scripts.experiment_manifest import (
     DIGEST_KEYS, ROOT, canonical_bytes, freeze, verify_assets, verify_checkout, write_frozen,
 )
@@ -79,8 +80,7 @@ def run(output):
         'machine': platform.machine(), 'kernel': platform.release(),
         'binary_sha256': file_digest(binary),
     }
-    if not runtime['rustc'].startswith('rustc 1.99.1 '):
-        raise ValueError('unexpected Rust compiler')
+    require_compiler(runtime['rustc'])
     digests = {}
     for role in sorted(DIGEST_KEYS):
         if role == 'runtime_environment':

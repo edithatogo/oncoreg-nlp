@@ -11,8 +11,11 @@ readiness. No production source or fixture is added merely to increase a score.
 
 The existing native smoke job retains its formatting, Clippy, locked offline
 tests and frozen scalar comparison. A separate read-only coverage job checks out
-the exact pull-request head (or push commit), uses Rust 1.99.1 with
-llvm-tools-preview, and runs the same Cargo targets with cargo-llvm-cov 0.8.7.
+the exact pull-request head (or push commit), installs the exact release in
+[rust-toolchain.toml](../rust-toolchain.toml) with llvm-tools-preview, and runs
+the same Cargo targets with cargo-llvm-cov 0.8.7. Both jobs and the synthetic
+replay verify that release before accepting results. Floating channels and
+nightly suffixes fail the check.
 The upstream Linux binary is bound to the release asset SHA-256; no Cargo
 production dependency, lock or scientific input changes.
 
@@ -104,7 +107,7 @@ qualification; successful legacy tests do not establish that result.
   Linux x86-64 archive SHA-256
   `9a75fe29538d3800b3da57f6f6efb64cba5c720a257bf0cb8b51f39d495a9168`.
 - [Upstream manifest](https://github.com/taiki-e/cargo-llvm-cov/blob/v0.8.7/Cargo.toml):
-  declared minimum Rust version 1.87; exact 1.99.1 execution still needs hosted qualification.
+  declared minimum Rust version 1.87. Every pin change needs hosted qualification.
 - [Central Rust workflow at the existing standards pin](https://github.com/edithatogo/repository-standards/blob/57e4a2ef8ed8b0739ab9070d64bc7a41a400a6f8/.github/workflows/rust-ci.yml):
   existing cargo-llvm-cov 0.8.7 and Codecov action choices.
 - [Codecov CLI v11.3.2](https://github.com/codecov/codecov-cli/releases/tag/v11.3.2)
