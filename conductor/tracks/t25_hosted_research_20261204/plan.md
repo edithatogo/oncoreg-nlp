@@ -20,3 +20,12 @@ Status: proposed. [Issue #10](https://github.com/edithatogo/oncoreg-nlp/issues/1
 
 ## Phase checkpoint
 - [ ] T25.V Verify applicable focused and milestone checks at exact head, retain evidence and limitations, reconcile metadata/track/PR; do not mark skipped work complete.
+
+## T25.02 toolchain parity, 26 December 2026
+
+- [~] Reproduce the synthetic job rejecting the version installed by the
+  reviewed Rust toolchain update. Use the exact channel in rust-toolchain.toml
+  for both native jobs and the replay. Reject floating and mismatched releases.
+  Preserve all locks, fixture inputs, scorers, coverage and admission gates.
+- [ ] Require fresh hosted smoke, coverage, replay and source receipts. Keep
+  research and release status unchanged. Roll back only the CI repair if needed.
