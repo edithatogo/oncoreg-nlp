@@ -8,6 +8,8 @@ Keep raw and derived patient material, model weights, identifiers, PDFs, scans, 
 
 Reuse central standards, Renovate preset, community defaults, immutable workflows and central conflict proposal controller. Do not duplicate CareOps infrastructure. Treat third-party upgrades as candidates, qualify exact versions and locks in isolation, then promote separately from scientific freezes. Use standard library first; add dependencies only for a demonstrated need. Keep planning in Conductor; generated outputs reproducible and private by default.
 
+For approved source-only maintenance, follow [T03.05 local proposals](docs/github-adoption.md#local-maintenance-proposals). The agent may edit the isolated working tree. Keep the remote writer off. The integrator runs the pre-transfer controls and handles submission separately.
+
 Hosted-first execution (T25): keep source guard before transfer, then use GitHub Actions for all CI, development verification and permitted experiment jobs; exact SHA/run receipts, immutable manifest inputs, no raw data or credentials in logs or PRs. No paid data. First-study benchmark T23, ontology T22 and neuro-symbolic inference T24 are mandatory. Reuse existing work and explicitly record held datasets/models rather than weakening constraints.
 
 T30 governs track/issue/PR reconciliation: use actual numbers, exact current-head receipts, explicit parent references; do not claim native nesting without verification. T26/T27 are first-study prerequisites; T28/T29 are future extensions. Treat ontology alignment, embedding similarity, cluster membership and NLI as candidate signals, not authority; preserve explicit proof, scope and abstention. No real genomic data or derived PGx output in public source. Keep README lean.
