@@ -157,3 +157,12 @@ passed. The [source check](https://github.com/edithatogo/oncoreg-nlp/actions/run
 correctly rejected a completed checkpoint counted as an extra task.
 This record belongs to existing T03.05. Keep progress unchanged, require
 a fresh passing source run and revert the caller separately if it regresses.
+
+### T03.05 local proposal boundary, 28 December 2026
+
+[Issue #1](https://github.com/edithatogo/oncoreg-nlp/issues/1) remains the
+parent. The [pre-transfer steps](../../../docs/github-adoption.md#local-maintenance-proposals)
+use the shared diff checker before the existing T02 review. Require exact
+hosted receipts for submission and receiving main. No task progress, remote
+authority or evidence level changes. Revert this guidance independently of
+the read-only caller if the proposal path fails.
